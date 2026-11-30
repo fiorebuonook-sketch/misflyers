@@ -163,7 +163,7 @@ details.cc summary:after{content:'+';font-family:'DM Sans';color:var(--gold);fon
 body.sel .selbtn{background:var(--g);color:#fff;border-color:var(--g)}
 .ck{position:absolute;right:9px;bottom:9px;width:30px;height:30px;border-radius:50%;border:2px solid #fff;background:rgba(10,46,33,.35);display:none;place-items:center;transition:transform .15s}
 .ck svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:3;opacity:0}
-body.sel .ck{display:grid}body.sel .card .cw{display:none}
+body.sel .ck{display:grid}body.sel .card .cw,body.sel .card .cw2{display:none}
 .card.on{outline:3px solid var(--gold);outline-offset:-3px}
 .card.on .ck{background:var(--gold);border-color:var(--gold);transform:scale(1.08)}.card.on .ck svg{opacity:1;stroke:var(--gd)}
 body.sel .nav{display:none}
@@ -348,10 +348,60 @@ body.client #scan,body.client .qk.qscan{display:none!important}
 .qk div span,.qk em{display:none}
 .qk b{font-size:13.5px!important;line-height:1.15}
 @media (max-width:380px){.quick{gap:6px}.qk{padding:6px 5px 10px}.qk b{font-size:12.5px!important;letter-spacing:-.1px}}
+
+/* v25: flyer completo, estado/mensaje, solo flyers */
+.es{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2}
+.ph{aspect-ratio:853/1600;background:var(--cream2)}
+.ph .shade,.ph .pr,.ph .op{display:none}
+.inf{padding:9px 9px 10px;gap:2px}
+.inf .lc{font-size:11.5px}
+.nwt{font-style:normal;font-size:9.5px;letter-spacing:1px;background:var(--gold);color:var(--gd);padding:2px 6px;border-radius:5px;margin-left:4px;vertical-align:1px}
+.cw2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.cw2 button{display:flex;align-items:center;justify-content:center;gap:5px;border:0;font:inherit;font-weight:700;font-size:12px;padding:9px 4px;border-radius:10px}
+.cw2 .e{background:var(--gold);color:var(--gd)}.cw2 .m{background:var(--g);color:#fff}
+.cw2 svg{width:15px;height:15px}
+.feat{aspect-ratio:auto;display:flex;gap:14px;padding:12px;background:radial-gradient(120% 100% at 100% 0%,#1d6047,var(--g) 50%,var(--gd))}
+.feat img{flex:none;width:40%;height:auto;aspect-ratio:853/1600;object-fit:cover;border-radius:12px;animation:none!important;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.feat .shade{display:none}
+.feat .tx{position:static;flex:1;display:flex;flex-direction:column;justify-content:center;color:var(--cream)}
+.feat .t{font-size:20px}.feat .p{font-size:22px}
+.feat .go{margin-top:14px;align-self:flex-start;font-size:12px;font-weight:700;color:var(--gd);background:var(--gold);padding:8px 12px;border-radius:999px}
+a.tag{text-decoration:none}body.solo a.tag{background:var(--gold);color:var(--gd);border-color:var(--gold)}
+.solob{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:18px;border:0;background:linear-gradient(160deg,var(--g2),var(--gd));color:var(--cream);font:inherit;font-weight:700;font-size:16px;padding:15px;border-radius:14px;box-shadow:0 6px 16px rgba(10,46,33,.08)}
+.solob svg{width:20px;height:20px;fill:none;stroke:var(--gold2);stroke-width:2}
+.solob small{background:var(--gold);color:var(--gd);font-size:12px;padding:3px 9px;border-radius:999px}
+#soloX{display:none}
+body.solo .who,body.solo .stats,body.solo .quick,body.solo #fw,body.solo #bdayW,body.solo .solob{display:none!important}
+body.solo #soloX{display:inline-flex}
+body.solo .hero{padding-bottom:18px}
+.acts .b1,.acts .b5{grid-column:auto}
+.b5{background:var(--gold);color:var(--gd)}
+.acts .b1,.acts .b5{white-space:nowrap;font-size:14px;padding:13px 6px}
+.acts .b2{background:var(--cream2);color:var(--g)}
+.sc img{width:auto;max-width:100%;max-height:calc(94vh - 255px)}
+
+/* boton Flyers con miniatura */
+.solob{justify-content:flex-start!important;gap:14px!important;padding:10px 16px 10px 10px!important;border-radius:18px!important;text-align:left;box-shadow:0 12px 26px rgba(10,46,33,.25)!important;position:relative;overflow:hidden}
+.solob:before{content:'';position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(226,207,159,.18),transparent);animation:shineb 4.5s ease-in-out infinite}
+@keyframes shineb{0%,55%{left:-40%}100%{left:130%}}
+.fst{flex:none;position:relative;width:96px;height:78px;border-radius:14px;background:radial-gradient(120% 100% at 90% 0%,#1d6047,#0f3d2c 55%,#0a2e21);box-shadow:inset 0 0 0 1px rgba(226,207,159,.3)}
+.fst img{position:absolute;left:50%;top:7px;width:34px;height:64px;margin-left:-17px;object-fit:cover;border-radius:4px;box-shadow:0 4px 10px rgba(0,0,0,.35);border:1.5px solid var(--cream);transform-origin:50% 110%;transition:transform .3s}
+.fst img:nth-child(1){transform:rotate(-16deg) translateX(-6px);animation:fanL 3.2s ease-in-out infinite}
+.fst img:nth-child(2){transform:rotate(16deg) translateX(6px);animation:fanR 3.2s ease-in-out infinite}
+.fst img:nth-child(3){z-index:2;animation:fanC 3.2s ease-in-out infinite}
+@keyframes fanL{0%,100%{transform:rotate(-9deg) translateX(-3px)}50%{transform:rotate(-20deg) translateX(-9px)}}
+@keyframes fanR{0%,100%{transform:rotate(9deg) translateX(3px)}50%{transform:rotate(20deg) translateX(9px)}}
+@keyframes fanC{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+.ftx{flex:1;min-width:0;display:flex;flex-direction:column}
+.ftx b{font-family:Lora,serif;font-weight:600;font-size:21px;color:var(--cream);line-height:1.1}
+.ftx span{font-size:12.5px;font-weight:500;color:rgba(250,243,235,.75);margin-top:3px}
+.solob small{font-size:13px!important;padding:4px 10px!important}
+.solob em{font-style:normal;color:var(--gold2);font-size:24px;font-weight:300}
+@media (prefers-reduced-motion:reduce){.solob:before,.fst img{animation:none!important}}
 </style></head><body>
 <div id="splash"><div><span>V</span><i></i></div></div>
 <header class="hero">
-  <div class="brand"><div class="lg">Veltri<small>PROPIEDADES</small></div><div class="tag">MIS FLYERS</div></div>
+  <div class="brand"><div class="lg">Veltri<small>PROPIEDADES</small></div><a class="tag" href="#lista">MIS FLYERS ›</a></div>
   <div class="who"><div class="av"><img src="moni.jpg" alt="Mónica"></div>
     <div><h1>Hola, <em>Moni</em></h1><p>Tus propiedades listas para compartir</p></div></div>
   <div class="stats"><div><b id="sT">0</b><span>Propiedades</span></div><div><b id="sV">0</b><span>En venta</span></div><div><b id="sA">0</b><span>Alquiler</span></div></div>
@@ -362,13 +412,15 @@ body.client #scan,body.client .qk.qscan{display:none!important}
   <div class="row2" id="chips"></div>
 </div>
 <main id="flyers"><a class="back cli" href="#contacto">← Volver a la tarjeta de Mónica</a>
-  <div id="bdayW"></div><div class="quick">
+  <div id="bdayW"></div>
+  <button class="solob" id="soloB" type="button"><span class="fst" id="soloT"></span><span class="ftx"><b>Flyers</b><span>Todos listos para compartir</span></span><small id="soloN"></small><em>›</em></button>
+<div class="quick">
     <a class="qk" href="#tarjeta"><span class="th k"><img src="moni.jpg" alt=""><i></i><u></u><s></s><b><svg  viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></b></span><div><b>Mi tarjeta digital</b><span>Enviá tus datos a un cliente nuevo</span></div><em>›</em></a>
     <a class="qk" href="#calculadora"><span class="th c"><small>INQUILINO PAGA</small><strong>$ 850.000</strong><em></em><tt>Oficina</tt><tt>Agente</tt></span><div><b>Calculadora de honorarios</b><span>Alquiler y compra venta</span></div><em>›</em></a>
     <a class="qk qscan" href="#escaner"><span class="th s"><span class="pg"></span><span class="ln"></span><span class="pdf">PDF</span></span><div><b>Escáner a PDF</b><span>Fotografiá documentos y envialos</span></div><em>›</em></a>
   </div>
   <section id="fw"><h2>Recién cargada</h2><div class="feat" id="feat"></div></section>
-  <h2 id="ht">Tus propiedades <span class="hrow"><span id="count"></span><button class="selbtn" id="selT" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg>Seleccionar</button></span></h2>
+  <a class="back" id="soloX" href="#">← Volver al inicio</a><h2 id="ht">Tus flyers <span class="hrow"><span id="count"></span><button class="selbtn" id="selT" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg>Seleccionar</button></span></h2>
   <div class="grid" id="grid"></div>
 <section class="asisw" id="asisW"><div class="asis"><div class="mono">F</div><div><small>TU ASISTENTE</small><b>Fiore</b><span>Pedime lo que necesites, yo me encargo.</span></div></div>
   <div class="asisb"><a class="btn b1" style="grid-column:1/-1" target="_blank" rel="noopener" href="https://wa.me/5491157938166?text=Hola%20Fiore%2C%20te%20escribo%20por%20la%20app"><svg class="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Escribirle</a></div></section>
@@ -465,7 +517,7 @@ body.client #scan,body.client .qk.qscan{display:none!important}
 <div id="sh" aria-hidden="true"><div class="bg"></div><div class="pn" role="dialog" aria-label="Flyer"><div class="grab"></div><button class="x" id="close" aria-label="Cerrar">×</button>
   <div class="sc"><img id="big" alt=""><p class="msg" id="msg"></p></div>
   <div class="acts">
-    <button class="btn b1" id="wab"><svg class="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>WhatsApp / Estado</button>
+    <button class="btn b5" id="estb"><svg class="es" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="5.2 2.4"/><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/></svg>Subir a estado</button><button class="btn b1" id="wab"><svg class="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Enviar mensaje</button>
     <button class="btn b2" id="dl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Descargar</button>
     <a class="btn b3" id="ficha" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg>Publicación</a>
     <a class="btn b4" id="fio" target="_blank" rel="noopener"><svg class="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Pedirle ajuste a Fiore</a>
@@ -486,7 +538,7 @@ sel.innerHTML='<option value="new">Más nuevas</option><option value="lo">Menor 
 sel.onchange=()=>{st.ord=sel.value;render()};chips.append(sel);
 const price=x=>+x.precio.replace(/\D/g,'');
 const tag=x=>`<span class="op ${x.op==='Alquiler'?'alq':''}">${x.op.toUpperCase()}</span>`;
-function feat(){const x=newest[0];$('#feat').innerHTML=`<img src="${x.id}_foto.jpg${qv(x)}" alt=""><div class="shade"></div><div class="tx"><span class="rib">NUEVA · ${x.id}</span><div class="t">${x.titulo}</div><div class="p">${x.precio}</div><div class="l">${x.dir} · ${x.zona}</div></div>`;$('#feat').onclick=()=>open(x)}
+function feat(){const x=newest[0];$('#feat').innerHTML=`<img src="${x.id}_mini.jpg${qv(x)}" alt=""><div class="tx"><span class="rib" style="align-self:flex-start">NUEVA · ${x.id}</span><div class="t">${x.titulo}</div><div class="p">${x.precio}</div><div class="l">${x.dir} · ${x.zona}</div><span class="go">Ver y compartir ›</span></div>`;$('#feat').onclick=()=>open(x)}
 function render(){
   chips.querySelectorAll('button.chip').forEach(b=>b.setAttribute('aria-pressed',(b.dataset.k==='op'?st.op===b.dataset.v:st.tipo===b.dataset.v)?'true':'false'));
   const q=norm(st.q.trim());
@@ -497,17 +549,17 @@ function render(){
   VIS=L;const g=$('#grid');g.innerHTML='';
   if(!L.length){g.innerHTML='<div class="empty"><b class="serif" style="color:var(--g);font-size:19px">Sin resultados</b><br>Probá con otro código o calle.</div>';return}
   for(const x of L){const c=document.createElement('div');c.className='card';c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label','Ver flyer '+x.id);
-    c.innerHTML=`<div class="ph"><img loading="lazy" src="${x.id}_foto.jpg${qv(x)}" alt=""><div class="shade"></div>${tag(x)}<span class="ck"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span>${NEW.has(x.id)?'<span class="rib nw">NUEVA</span>':''}<div class="pr">${x.precio}</div></div>
-    <div class="inf"><span class="id">${x.id}</span><div class="tt">${x.titulo}</div><div class="lc">${x.dir} · ${x.zona}</div><div class="ft">${x.f.slice(0,2).map(f=>`<span>${f}</span>`).join('')}</div>
-    <button class="cw" aria-label="Compartir por WhatsApp ${x.id}"><svg class="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Compartir</button></div>`;
-    if(SEL.has(x.id))c.classList.add('on');const act=()=>{if(document.body.classList.contains('sel')){SEL.has(x.id)?SEL.delete(x.id):SEL.add(x.id);c.classList.toggle('on');if(Q)qReset();selUI()}else open(x)};c.onclick=act;c.onkeydown=e=>{if(e.key==='Enter')act()};let lp;c.addEventListener('touchstart',()=>{lp=setTimeout(()=>{if(!document.body.classList.contains('sel')){selOn(true);act()}},550)},{passive:true});c.addEventListener('touchend',()=>clearTimeout(lp));c.addEventListener('touchmove',()=>clearTimeout(lp),{passive:true});c.querySelector('.cw').onclick=e=>{e.stopPropagation();sendWA(x,null)};g.append(c)}}
+    c.innerHTML=`<div class="ph"><img loading="lazy" src="${x.id}_mini.jpg${qv(x)}" alt=""><span class="ck"><svg viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></svg></span></div>
+    <div class="inf"><span class="id">${x.id}${NEW.has(x.id)?' <em class="nwt">NUEVA</em>':''}</span><div class="lc">${x.dir} · ${x.zona}</div>
+    <div class="cw2"><button class="e" aria-label="Subir al estado ${x.id}"><svg class="es" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-dasharray="5.2 2.4"/><circle cx="12" cy="12" r="4.2" fill="currentColor" stroke="none"/></svg>Estado</button><button class="m" aria-label="Enviar por mensaje ${x.id}"><svg class="wa" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>Mensaje</button></div></div>`;
+    if(SEL.has(x.id))c.classList.add('on');const act=()=>{if(document.body.classList.contains('sel')){SEL.has(x.id)?SEL.delete(x.id):SEL.add(x.id);c.classList.toggle('on');if(Q)qReset();selUI()}else open(x)};c.onclick=act;c.onkeydown=e=>{if(e.key==='Enter')act()};let lp;c.addEventListener('touchstart',()=>{lp=setTimeout(()=>{if(!document.body.classList.contains('sel')){selOn(true);act()}},550)},{passive:true});c.addEventListener('touchend',()=>clearTimeout(lp));c.addEventListener('touchmove',()=>clearTimeout(lp),{passive:true});c.querySelector('.cw2 .e').onclick=e=>{e.stopPropagation();sendWA(x,null,1)};c.querySelector('.cw2 .m').onclick=e=>{e.stopPropagation();sendWA(x,null)};g.append(c)}}
 const q=$('#q');q.oninput=()=>{st.q=q.value;$('#clr').hidden=!q.value;render()};$('#clr').onclick=e=>{e.preventDefault();q.value='';st.q='';$('#clr').hidden=true;render()};
 const blobs={};const getFile=x=>blobs[x.id]??=fetch(x.id+'.jpg'+qv(x)).then(r=>{if(!r.ok)throw 0;return r.blob()}).then(b=>new File([b],'Flyer_'+x.id+'.jpg',{type:'image/jpeg'}));
 const ficha=x=>'https://veltripropiedades.com.ar/p/'+x.id.slice(2)+'?fw_uid=10765';
 const texto=x=>ficha(x);
-async function sendWA(x,m){try{const f=await getFile(x);
-  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],text:texto(x)});return}
-  dlFile(f);window.open('https://wa.me/?text='+encodeURIComponent(texto(x)),'_blank');if(m)m.textContent='Se descargó el flyer: adjuntalo en el chat que se abrió.'}
+async function sendWA(x,m,est){try{const f=await getFile(x);
+  if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share(est?{files:[f]}:{files:[f],text:texto(x)});return}
+  dlFile(f);if(est){if(m)m.textContent='Se descargó el flyer: en WhatsApp entrá a Novedades › Mi estado y elegilo de la galería.';return}window.open('https://wa.me/?text='+encodeURIComponent(texto(x)),'_blank');if(m)m.textContent='Se descargó el flyer: adjuntalo en el chat que se abrió.'}
   catch(e){if(m&&e?.name!=='AbortError')m.textContent='No se pudo compartir. Descargalo y compartilo desde la galería.'}}
 const dlFile=f=>{const u=URL.createObjectURL(f);const a=document.createElement('a');a.href=u;a.download=f.name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)};
 let cur=null;const sh=$('#sh');
@@ -516,7 +568,7 @@ function open(x){cur=x;getFile(x).catch(()=>{});$('#big').src=x.id+'.jpg'+qv(x);
   sh.classList.add('on');sh.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}
 const close=()=>{sh.classList.remove('on');sh.setAttribute('aria-hidden','true');document.body.style.overflow=''};
 $('#close').onclick=close;sh.querySelector('.bg').onclick=close;addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-$('#wab').onclick=()=>cur&&sendWA(cur,$('#msg'));
+$('#wab').onclick=()=>cur&&sendWA(cur,$('#msg'));$('#estb').onclick=()=>cur&&sendWA(cur,$('#msg'),1);
 $('#dl').onclick=async()=>{if(!cur)return;try{dlFile(await getFile(cur));$('#msg').textContent='Listo, flyer descargado.'}catch(e){$('#msg').textContent='Mantené apretada la imagen para guardarla.'}};
 
 const SEL=new Set();let VIS=[];
@@ -545,7 +597,7 @@ feat();render();
 setTimeout(()=>{document.body.classList.add('ready');anim($('#sT'),D.length);anim($('#sV'),cnt('op','Venta'));anim($('#sA'),cnt('op','Alquiler'))},650);
 
 function route(){if(document.body.classList.contains('sel'))selOn(false);const h=location.hash;
-  const cli=h==='#contacto'||h==='#propiedades';document.body.classList.toggle('client',cli);
+  const cli=h==='#contacto'||h==='#propiedades';document.body.classList.toggle('client',cli);document.body.classList.toggle('solo',h==='#lista');
   const v=h==='#escaner'?'scan':h==='#calculadora'?'calc':(h==='#tarjeta'||h==='#contacto')?'card':'flyers';
   $('#calc').hidden=v!=='calc';$('#scan').hidden=v!=='scan';document.body.classList.toggle('scan',v==='scan');$('#card').hidden=v!=='card';$('#flyers').hidden=v!=='flyers';$('.bar').hidden=v!=='flyers';$('.stats').hidden=v!=='flyers';
   $('#nF').setAttribute('aria-current',v==='flyers'?'page':'false');$('#nT').setAttribute('aria-current',v==='card'?'page':'false');$('#nC').setAttribute('aria-current',v==='calc'?'page':'false');scrollTo(0,0);const sec=v==='scan'?$('#scan'):v==='calc'?$('#calc'):v==='card'?$('#card'):$('#flyers');sec.classList.remove('view-in');void sec.offsetWidth;sec.classList.add('view-in');if(typeof reveal==='function')reveal()}
@@ -573,4 +625,5 @@ function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
   let t=0;(function f(){x.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.y+=p.vy;p.x+=p.vx+Math.sin((t+p.y)/30)*.6;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore()});t++;if(t<260)requestAnimationFrame(f);else c.remove()})()}
 bday(false);addEventListener('hashchange',route);route();reveal();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+$('#soloB').onclick=()=>{location.hash='lista'};$('#soloN').textContent=D.length;$('#soloT').innerHTML=newest.slice(0,3).reverse().map(x=>`<img src="${x.id}_mini.jpg${qv(x)}" alt="">`).join('');
 </script><script src="calc.js?v=19"></script><script src="card.js?v=19"></script><script src="scan.js?v=1"></script></body></html>
