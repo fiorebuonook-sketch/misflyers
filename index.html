@@ -434,6 +434,20 @@ body.solo .asb{display:none!important}
 .ai .bt a{display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;font-weight:700;font-size:12px;padding:8px 4px;border-radius:10px}
 .ai .bt .k{background:var(--g);color:#fff}.ai .bt .w{background:var(--cream2);color:var(--g)}
 body.client #asig,body.client .asb{display:none!important}
+
+/* miniatura animada de Mis asignadas */
+.ast{background:var(--gd)!important;box-shadow:inset 0 0 0 1px rgba(194,160,90,.45)}
+.ast img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.15);animation:asph 9s infinite}
+.ast img:nth-child(2){animation-delay:3s}.ast img:nth-child(3){animation-delay:6s}
+@keyframes asph{0%{opacity:0;transform:scale(1.15) translateX(6px)}6%{opacity:1}33%{opacity:1;transform:scale(1.02) translateX(-4px)}40%{opacity:0;transform:scale(1) translateX(-6px)}100%{opacity:0}}
+.ast:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,46,33,.75));pointer-events:none}
+.ast .pin{position:absolute;z-index:2;right:7px;top:6px;width:22px;height:22px;border-radius:50% 50% 50% 0;background:var(--gold);transform:rotate(-45deg);box-shadow:0 3px 8px rgba(0,0,0,.35);animation:aspin 1.8s ease-in-out infinite}
+.ast .pin:before{content:'';position:absolute;left:7px;top:7px;width:8px;height:8px;border-radius:50%;background:var(--gd)}
+@keyframes aspin{0%,100%{transform:rotate(-45deg) translate(0,0)}50%{transform:rotate(-45deg) translate(3px,-3px)}}
+.ast .ring{position:absolute;z-index:1;right:9px;top:26px;width:18px;height:6px;border-radius:50%;background:rgba(226,207,159,.55);animation:asring 1.8s ease-in-out infinite}
+@keyframes asring{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(.6);opacity:.3}}
+.ast .vr{position:absolute;z-index:2;left:7px;bottom:6px;font:700 8.5px 'DM Sans';letter-spacing:.8px;color:var(--gd);background:var(--gold2);padding:3px 6px;border-radius:5px}
+@media (prefers-reduced-motion:reduce){.ast img{animation:none}.ast img:first-child{opacity:1;transform:none}.ast .pin,.ast .ring{animation:none}}
 </style></head><body>
 <div id="splash"><div><span>V</span><i></i></div></div>
 <header class="hero">
@@ -450,7 +464,7 @@ body.client #asig,body.client .asb{display:none!important}
 <main id="flyers"><a class="back cli" href="#contacto">← Volver a la tarjeta de Mónica</a>
   <div id="bdayW"></div>
   <button class="solob" id="soloB" type="button"><span class="fst" id="soloT"></span><span class="ftx"><b>Flyers</b><span>Todos listos para compartir</span></span><small id="soloN"></small><em>›</em></button>
-<button class="asb" id="asigB" type="button"><span class="ast"><i></i><i></i><i></i><b>✓</b></span><span class="ftx"><b>Mis asignadas</b><span>Tus publicaciones</span></span><small id="asigN"></small><em>›</em></button>
+<button class="asb" id="asigB" type="button"><span class="ast" id="asigT"></span><span class="ftx"><b>Mis asignadas</b><span>Tus publicaciones</span></span><small id="asigN"></small><em>›</em></button>
 <div class="quick">
     <a class="qk" href="#tarjeta"><span class="th k"><img src="moni.jpg" alt=""><i></i><u></u><s></s><b><svg  viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></b></span><div><b>Mi tarjeta digital</b><span>Enviá tus datos a un cliente nuevo</span></div><em>›</em></a>
     <a class="qk" href="#calculadora"><span class="th c"><small>INQUILINO PAGA</small><strong>$ 850.000</strong><em></em><tt>Oficina</tt><tt>Agente</tt></span><div><b>Calculadora de honorarios</b><span>Alquiler y compra venta</span></div><em>›</em></a>
@@ -678,6 +692,6 @@ let aF='';
 function asig(){const q=$('#aq').value.trim().toLowerCase(),has=new Set(D.map(x=>x.id));
   const L=A.filter(x=>(!aF||x.op===aF)&&(!q||(x.id+' '+x.titulo+' '+x.dir+' '+x.zona).toLowerCase().includes(q)));
   $('#al').innerHTML=L.map(x=>{const f=D.find(y=>y.id===x.id);return `<article class="ai">${x.c?`<img loading="lazy" src="${CF}${x.c.replace('/','/conversions/')}-thumbnail.webp" onerror="this.onerror=null;this.src='${CF}${x.c}.jpg'" alt="">`:f?`<img loading="lazy" src="${x.id}_foto.jpg${qv(f)}" alt="">`:'<span class="np">Sin foto</span>'}<div class="bd"><span class="tp">${x.id}<span class="op">${x.op.toUpperCase()}</span></span><div class="t">${x.titulo}</div><div class="d">${x.dir} · ${x.zona}</div><div class="p">${x.precio}</div><div class="bt"><a class="k" href="${ficha(x)}" target="_blank" rel="noopener">Ver publicación ›</a></div></div></article>`}).join('')||'<p class="sub">No encontré propiedades con esa búsqueda.</p>'}
-$('#asigN').textContent=A.length;$('#asigB').onclick=()=>{location.hash='asignadas'};
+$('#asigN').textContent=A.length;$('#asigT').innerHTML=newest.slice(0,3).map(x=>COV[x.id.slice(2)]).filter(Boolean).map(c=>`<img src="${CF}${c.replace('/','/conversions/')}-thumbnail.webp" alt="">`).join('')+'<span class="ring"></span><span class="pin"></span><span class="vr">EN LA WEB</span>';$('#asigB').onclick=()=>{location.hash='asignadas'};
 $('#aq').oninput=asig;$('#ach').onclick=e=>{const b=e.target.closest('button');if(!b)return;aF=b.dataset.f;$('#ach').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));asig()};asig();
 </script><script src="calc.js?v=19"></script><script src="card.js?v=19"></script><script src="scan.js?v=1"></script></body></html>
