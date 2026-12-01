@@ -422,7 +422,7 @@ body.solo .asb{display:none!important}
 .ach button[aria-pressed=true]{background:var(--g);color:var(--cream)}
 .al{display:flex;flex-direction:column;gap:10px}
 .ai{display:flex;gap:12px;background:#fff;border-radius:16px;padding:10px;box-shadow:0 1px 2px rgba(10,46,33,.05),0 8px 20px rgba(10,46,33,.07)}
-.ai img,.ai .np{flex:none;width:58px;height:108px;border-radius:8px;object-fit:cover;background:var(--cream2)}
+.ai img,.ai .np{flex:none;width:104px;height:104px;border-radius:12px;align-self:flex-start;object-fit:cover;background:var(--cream2)}
 .ai .np{display:grid;place-items:center;font-size:10px;color:var(--mut);text-align:center;padding:4px}
 .ai .bd{flex:1;min-width:0;display:flex;flex-direction:column}
 .ai .tp{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;letter-spacing:1px;color:var(--gold)}
@@ -670,12 +670,14 @@ bday(false);addEventListener('hashchange',route);route();reveal();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 $('#soloB').onclick=()=>{location.hash='lista'};$('#soloN').textContent=D.length;$('#soloT').innerHTML=newest.slice(0,3).reverse().map(x=>`<img src="${x.id}_mini.jpg${qv(x)}" alt="">`).join('');
 
-/* Mis asignadas: A = propiedades de KiteProp (k = link de KiteProp) */
-const A=D.map(x=>({id:x.id,titulo:x.titulo,op:x.op,precio:x.precio,dir:x.dir,zona:x.zona,k:'https://www.kiteprop.com/admin/properties/'+x.id.slice(2)}));
+/* Mis asignadas: A = propiedades de KiteProp (k = link de KiteProp, c = portada de la publicación) */
+const COV={"571775": "27485720/1791383505", "572108": "28103919/1794000853", "572114": "27486620/1791383852", "572159": "27486674/1791383882", "572501": "28270920/1795034049", "572590": "27488500/1791384706", "572606": "27488557/1791384721", "572659": "27488847/1791384854", "572756": "27489197/1791385004", "572792": "27489366/1791385084", "572830": "28263193/1795019657", "573709": "28154910/1794479655", "573824": "27493124/1791386632", "574217": "27494884/1791387280", "574229": "27495105/1791387347", "574237": "27495326/1791387401", "574277": "27496479/1791387759", "574278": "27496509/1791387775", "574279": "27496534/1791387790", "574296": "27496767/1791387892", "574304": "27496849/1791387940", "574305": "27496857/1791387944", "574330": "27497372/1791388119", "574360": "27497628/1791388246", "574361": "27497644/1791388254", "574362": "27497649/1791388257", "574442": "27500973/1791392568", "574687": "27504782/1791394192", "574696": "27504905/1791394252", "574705": "27505072/1791394338", "581763": "27506435/1791394934", "587604": "27574104/1791484458", "599778": "27912249/1793115252", "605349": "28076107/1793903657", "606250": "28119485/1794245654", "606274": "28119506/1794245663", "609318": "28220065/1794846857", "617504": "28431638/1796052857", "617523": "28431686/1796052877"};
+const CF='https://d1v2p1s05qqabi.cloudfront.net/';
+const A=D.map(x=>({id:x.id,titulo:x.titulo,op:x.op,precio:x.precio,dir:x.dir,zona:x.zona,k:'https://www.kiteprop.com/admin/properties/'+x.id.slice(2),c:COV[x.id.slice(2)]}));
 let aF='';
 function asig(){const q=$('#aq').value.trim().toLowerCase(),has=new Set(D.map(x=>x.id));
   const L=A.filter(x=>(!aF||x.op===aF)&&(!q||(x.id+' '+x.titulo+' '+x.dir+' '+x.zona).toLowerCase().includes(q)));
-  $('#al').innerHTML=L.map(x=>{const f=D.find(y=>y.id===x.id);return `<article class="ai">${f?`<img loading="lazy" src="${x.id}_mini.jpg${qv(f)}" alt="">`:'<span class="np">Sin flyer</span>'}<div class="bd"><span class="tp">${x.id}<span class="op">${x.op.toUpperCase()}</span></span><div class="t">${x.titulo}</div><div class="d">${x.dir} · ${x.zona}</div><div class="p">${x.precio}</div><div class="bt"><a class="k" href="${x.k}" target="_blank" rel="noopener">KiteProp ›</a><a class="w" href="${ficha(x)}" target="_blank" rel="noopener">Publicación ›</a></div></div></article>`}).join('')||'<p class="sub">No encontré propiedades con esa búsqueda.</p>'}
+  $('#al').innerHTML=L.map(x=>{const f=D.find(y=>y.id===x.id);return `<article class="ai">${x.c?`<img loading="lazy" src="${CF}${x.c.replace('/','/conversions/')}-thumbnail.webp" onerror="this.onerror=null;this.src='${CF}${x.c}.jpg'" alt="">`:f?`<img loading="lazy" src="${x.id}_foto.jpg${qv(f)}" alt="">`:'<span class="np">Sin foto</span>'}<div class="bd"><span class="tp">${x.id}<span class="op">${x.op.toUpperCase()}</span></span><div class="t">${x.titulo}</div><div class="d">${x.dir} · ${x.zona}</div><div class="p">${x.precio}</div><div class="bt"><a class="k" href="${x.k}" target="_blank" rel="noopener">KiteProp ›</a><a class="w" href="${ficha(x)}" target="_blank" rel="noopener">Publicación ›</a></div></div></article>`}).join('')||'<p class="sub">No encontré propiedades con esa búsqueda.</p>'}
 $('#asigN').textContent=A.length;$('#asigB').onclick=()=>{location.hash='asignadas'};
 $('#aq').oninput=asig;$('#ach').onclick=e=>{const b=e.target.closest('button');if(!b)return;aF=b.dataset.f;$('#ach').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));asig()};asig();
 </script><script src="calc.js?v=19"></script><script src="card.js?v=19"></script><script src="scan.js?v=1"></script></body></html>
