@@ -430,7 +430,7 @@ body.solo .asb{display:none!important}
 .ai .t{font-family:Lora,serif;font-weight:600;font-size:15.5px;color:var(--g);line-height:1.2;margin-top:3px}
 .ai .d{font-size:12px;color:var(--mut);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ai .p{font-weight:700;font-size:14px;color:var(--ink);margin-top:3px}
-.ai .bt{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:auto;padding-top:8px}
+.ai .bt{display:grid;grid-template-columns:1fr;gap:6px;margin-top:auto;padding-top:8px}
 .ai .bt a{display:flex;align-items:center;justify-content:center;gap:4px;text-decoration:none;font-weight:700;font-size:12px;padding:8px 4px;border-radius:10px}
 .ai .bt .k{background:var(--g);color:#fff}.ai .bt .w{background:var(--cream2);color:var(--g)}
 body.client #asig,body.client .asb{display:none!important}
@@ -450,7 +450,7 @@ body.client #asig,body.client .asb{display:none!important}
 <main id="flyers"><a class="back cli" href="#contacto">← Volver a la tarjeta de Mónica</a>
   <div id="bdayW"></div>
   <button class="solob" id="soloB" type="button"><span class="fst" id="soloT"></span><span class="ftx"><b>Flyers</b><span>Todos listos para compartir</span></span><small id="soloN"></small><em>›</em></button>
-<button class="asb" id="asigB" type="button"><span class="ast"><i></i><i></i><i></i><b>✓</b></span><span class="ftx"><b>Mis asignadas</b><span>Tus links de KiteProp</span></span><small id="asigN"></small><em>›</em></button>
+<button class="asb" id="asigB" type="button"><span class="ast"><i></i><i></i><i></i><b>✓</b></span><span class="ftx"><b>Mis asignadas</b><span>Tus publicaciones</span></span><small id="asigN"></small><em>›</em></button>
 <div class="quick">
     <a class="qk" href="#tarjeta"><span class="th k"><img src="moni.jpg" alt=""><i></i><u></u><s></s><b><svg  viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></b></span><div><b>Mi tarjeta digital</b><span>Enviá tus datos a un cliente nuevo</span></div><em>›</em></a>
     <a class="qk" href="#calculadora"><span class="th c"><small>INQUILINO PAGA</small><strong>$ 850.000</strong><em></em><tt>Oficina</tt><tt>Agente</tt></span><div><b>Calculadora de honorarios</b><span>Alquiler y compra venta</span></div><em>›</em></a>
@@ -526,7 +526,7 @@ body.client #asig,body.client .asb{display:none!important}
   <p class="cnote">Los botones verdes envían por WhatsApp una imagen con lo que paga cada parte, sin el reparto. La liquidación completa incluye el reparto entre oficina y agente: es solo para vos.</p>
 </section>
 <section id="asig" hidden><a class="back" href="#">← Volver al inicio</a>
-  <h2>Mis asignadas</h2><p class="sub">Todas tus propiedades en KiteProp, a un toque.</p>
+  <h2>Mis asignadas</h2><p class="sub">Todas tus publicaciones, a un toque.</p>
   <input class="aq" id="aq" type="search" placeholder="Buscar por código, calle o zona" autocomplete="off">
   <div class="ach" id="ach"><button data-f="" aria-pressed="true">Todas</button><button data-f="Venta" aria-pressed="false">Venta</button><button data-f="Alquiler" aria-pressed="false">Alquiler</button></div>
   <div class="al" id="al"></div>
@@ -677,7 +677,7 @@ const A=D.map(x=>({id:x.id,titulo:x.titulo,op:x.op,precio:x.precio,dir:x.dir,zon
 let aF='';
 function asig(){const q=$('#aq').value.trim().toLowerCase(),has=new Set(D.map(x=>x.id));
   const L=A.filter(x=>(!aF||x.op===aF)&&(!q||(x.id+' '+x.titulo+' '+x.dir+' '+x.zona).toLowerCase().includes(q)));
-  $('#al').innerHTML=L.map(x=>{const f=D.find(y=>y.id===x.id);return `<article class="ai">${x.c?`<img loading="lazy" src="${CF}${x.c.replace('/','/conversions/')}-thumbnail.webp" onerror="this.onerror=null;this.src='${CF}${x.c}.jpg'" alt="">`:f?`<img loading="lazy" src="${x.id}_foto.jpg${qv(f)}" alt="">`:'<span class="np">Sin foto</span>'}<div class="bd"><span class="tp">${x.id}<span class="op">${x.op.toUpperCase()}</span></span><div class="t">${x.titulo}</div><div class="d">${x.dir} · ${x.zona}</div><div class="p">${x.precio}</div><div class="bt"><a class="k" href="${x.k}" target="_blank" rel="noopener">KiteProp ›</a><a class="w" href="${ficha(x)}" target="_blank" rel="noopener">Publicación ›</a></div></div></article>`}).join('')||'<p class="sub">No encontré propiedades con esa búsqueda.</p>'}
+  $('#al').innerHTML=L.map(x=>{const f=D.find(y=>y.id===x.id);return `<article class="ai">${x.c?`<img loading="lazy" src="${CF}${x.c.replace('/','/conversions/')}-thumbnail.webp" onerror="this.onerror=null;this.src='${CF}${x.c}.jpg'" alt="">`:f?`<img loading="lazy" src="${x.id}_foto.jpg${qv(f)}" alt="">`:'<span class="np">Sin foto</span>'}<div class="bd"><span class="tp">${x.id}<span class="op">${x.op.toUpperCase()}</span></span><div class="t">${x.titulo}</div><div class="d">${x.dir} · ${x.zona}</div><div class="p">${x.precio}</div><div class="bt"><a class="k" href="${ficha(x)}" target="_blank" rel="noopener">Ver publicación ›</a></div></div></article>`}).join('')||'<p class="sub">No encontré propiedades con esa búsqueda.</p>'}
 $('#asigN').textContent=A.length;$('#asigB').onclick=()=>{location.hash='asignadas'};
 $('#aq').oninput=asig;$('#ach').onclick=e=>{const b=e.target.closest('button');if(!b)return;aF=b.dataset.f;$('#ach').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));asig()};asig();
 </script><script src="calc.js?v=19"></script><script src="card.js?v=19"></script><script src="scan.js?v=1"></script></body></html>
