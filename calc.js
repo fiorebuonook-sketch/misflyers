@@ -56,22 +56,21 @@ function ls(c,v){if('letterSpacing' in c)c.letterSpacing=v}
 function render(d){
   const W=1080,X=96,R=W-96,FS='Lora,Georgia,serif',FB='"DM Sans",system-ui,sans-serif',G='#0f3d2c',GOLD='#c2a05a',IV='#faf3eb',MUT='#6f6c63',TX='#1b1b19',LN='#e8dfd1';
   const secs=d.sections.map(s=>({name:s.name,tot:s.tot,L:s.lines.filter(r=>r.v>0)})).filter(s=>s.tot>0);
-  let H=520+d.info.length*58+20;secs.forEach(s=>{H+=50;s.L.forEach(r=>H+=r.s?106:84);H+=146});
-  if(d.reparto){d.reparto.forEach(()=>H+=50+84*3+36);H+=146}H+=150;
+  let H=520+d.info.length*58+20;secs.forEach(s=>{H+=50;s.L.forEach(r=>H+=84);H+=146});
+  if(d.reparto){d.reparto.forEach(()=>H+=50+84*3+36);H+=146}H+=40;
   const cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
   c.fillStyle=IV;c.fillRect(0,0,W,H);c.fillStyle=G;c.fillRect(0,0,W,320);c.fillStyle=GOLD;c.fillRect(0,320,W,8);
-  c.textAlign='center';c.fillStyle=IV;c.font='700 120px '+FS;c.fillText('Veltri',W/2,150);
-  c.font='500 22px '+FB;ls(c,'14px');const tw=c.measureText('PROPIEDADES').width;c.fillText('PROPIEDADES',W/2+7,206);ls(c,'0px');
-  c.fillStyle=GOLD;c.fillRect(W/2-tw/2-64,199,44,3);c.fillRect(W/2+tw/2+20,199,44,3);
-  c.font='600 25px '+FB;ls(c,'9px');c.fillText('CALCULADORA DE HONORARIOS',W/2+4,272);ls(c,'0px');
+  c.textAlign='center';c.fillStyle=IV;c.font='700 120px '+FS;c.fillText('Veltri',W/2,178);
+  c.font='500 22px '+FB;ls(c,'14px');const tw=c.measureText('PROPIEDADES').width;c.fillText('PROPIEDADES',W/2+7,234);ls(c,'0px');
+  c.fillStyle=GOLD;c.fillRect(W/2-tw/2-64,227,44,3);c.fillRect(W/2+tw/2+20,227,44,3);
+  
   c.textAlign='left';c.fillStyle=G;c.font='700 58px '+FS;c.fillText(d.title,X,410);
   c.fillStyle=MUT;c.font='400 25px '+FB;c.fillText(new Date().toLocaleDateString('es-AR',{day:'numeric',month:'long',year:'numeric'}),X,454);
   if(d.internal){c.textAlign='right';c.fillStyle=GOLD;c.font='700 22px '+FB;ls(c,'6px');c.fillText('USO INTERNO',R,454);ls(c,'0px')}
   let y=520;
   d.info.forEach(r=>{c.textAlign='left';c.fillStyle=MUT;c.font='400 26px '+FB;c.fillText(r[0],X,y);c.textAlign='right';c.fillStyle=TX;c.font='500 28px '+FB;c.fillText(fit(c,r[1],560),R,y);y+=58});y+=20;
   secs.forEach(s=>{c.textAlign='left';c.fillStyle=GOLD;c.font='700 24px '+FB;ls(c,'7px');c.fillText(s.name.toUpperCase(),X,y+30);ls(c,'0px');y+=50;
-    s.L.forEach(r=>{const rh=r.s?106:84;c.textAlign='left';c.fillStyle=TX;c.font='400 31px '+FB;c.fillText(r.l,X,y+38);
-      if(r.s){c.fillStyle=MUT;c.font='400 23px '+FB;c.fillText(r.s,X,y+76)}
+    s.L.forEach(r=>{const rh=84;c.textAlign='left';c.fillStyle=TX;c.font='400 31px '+FB;c.fillText(r.l,X,y+38);
       c.textAlign='right';c.fillStyle=r.neg?'#a3473b':TX;c.font='500 33px '+FB;c.fillText((r.neg?'− ':'')+money(r.v,d.cur),R,y+38);
       c.fillStyle=LN;c.fillRect(X,y+rh-14,R-X,2);y+=rh});
     c.fillStyle=G;c.fillRect(X,y+10,R-X,3);c.textAlign='left';c.fillStyle=MUT;c.font='600 22px '+FB;ls(c,'6px');c.fillText('TOTAL A PAGAR',X,y+70);ls(c,'0px');
@@ -81,8 +80,6 @@ function render(d){
         c.textAlign='right';c.font=(r[2]?'700 ':'500 ')+'33px '+FB;c.fillText(money(r[1],d.cur),R,y+38);c.fillStyle=LN;c.fillRect(X,y+70,R-X,2);y+=84});y+=36});
     c.fillStyle=G;c.fillRect(X,y+10,R-X,4);c.textAlign='left';c.fillStyle=MUT;c.font='600 22px '+FB;ls(c,'6px');c.fillText('TOTAL PARA EL AGENTE',X,y+70);ls(c,'0px');
     c.textAlign='right';c.fillStyle=G;c.font='700 60px '+FS;c.fillText(money(d.totAg,d.cur),R,y+78);y+=146}
-  y+=40;c.textAlign='center';c.fillStyle=MUT;c.font='400 22px '+FB;c.fillText('Valores estimados. Confirmá los montos finales con tu asesora.',W/2,y+24);
-  if(d.ag){c.fillStyle=G;c.font='500 27px '+FB;c.fillText('Preparado por '+fit(c,d.ag,700),W/2,y+70)}
   return new Promise(r=>cv.toBlob(r,'image/png'));
 }
 const draw=d=>Promise.all(['700 40px Lora','400 24px "DM Sans"','500 24px "DM Sans"','600 24px "DM Sans"','700 24px "DM Sans"'].map(f=>document.fonts.load(f))).catch(()=>{}).then(()=>render(d));
@@ -90,7 +87,7 @@ function toast(m){const t=$('ctoast');t.textContent=m;t.classList.add('on');clea
 function save(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;document.body.append(a);a.click();a.remove();toast('Imagen descargada. Adjuntala en el chat de WhatsApp.')}
 function send(idx,internal){calc();const x=D[st.tab];const secs=idx==null?x.sections:[x.sections[idx]];
   if(!secs.some(s=>s.tot>0)){toast('Cargá los valores primero.');return}
-  const ttl=internal?'Liquidación completa':idx==null?x.title:('Gastos del '+secs[0].name.toLowerCase());
+  const ttl=internal?'Liquidación completa':idx==null?x.title:'Gastos';
   const info=[],cli=$('cli').value.trim(),dir=$('cdir').value.trim(),ag=$('cag').value.trim();
   if(cli)info.push(['Para',cli]);if(dir)info.push(['Propiedad',dir]);info.push(...x.extra);
   const n=(internal?'liquidacion-completa':'honorarios')+'.png';
