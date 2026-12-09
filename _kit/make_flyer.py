@@ -34,7 +34,7 @@ def html(d, base):
     feats = "".join(
         f'<div class="f"><svg viewBox="0 0 48 48">{ICONS[k]}</svg><div class="fl">{t}</div></div>'
         for k, t in d["features"])
-    badge=f'<div class="badge">{d["badge"]}</div>' if d.get("badge") else ""
+    badge=(f'<div class="badge{" res" if "RESERV" in d["badge"].upper() else ""}"><i></i>{d["badge"]}<i></i></div>') if d.get("badge") else ""
     return f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
 @font-face{{font-family:Lora;src:url(file:///usr/share/fonts/truetype/google-fonts/Lora-Variable.ttf)}}
 @font-face{{font-family:Lora;font-style:italic;src:url(file:///usr/share/fonts/truetype/google-fonts/Lora-Italic-Variable.ttf)}}
@@ -45,7 +45,11 @@ body{{width:853px;height:1600px;background:var(--cream);font-family:'DM Sans',In
 .logo .w{{font-family:Lora;font-weight:700;font-size:134px;line-height:1;letter-spacing:-2px;color:var(--gd)}}
 .logo .s{{display:flex;align-items:center;justify-content:center;gap:34px;margin-top:6px;font-weight:500;font-size:24px;letter-spacing:9px;color:var(--gd)}}
 .logo .s i{{display:block;width:58px;height:2px;background:var(--gold)}}
-.badge{{position:absolute;left:0;top:252px;background:var(--gold);color:var(--gd);font-weight:700;font-size:26px;letter-spacing:5px;padding:14px 34px 14px 30px;box-shadow:0 6px 18px rgba(0,0,0,.25);clip-path:polygon(0 0,100% 0,calc(100% - 18px) 50%,100% 100%,0 100%)}}
+.hero{{position:relative;overflow:hidden}}
+.badge{{position:absolute;left:0;right:0;bottom:0;height:92px;display:flex;align-items:center;justify-content:center;gap:26px;font-weight:700;font-size:46px;letter-spacing:10px;background:var(--gold);color:var(--gd);box-shadow:0 -8px 24px rgba(0,0,0,.25)}}
+.badge i{{display:block;width:70px;height:3px;background:currentColor;opacity:.7}}
+.badge.res{{background:#a3262a;color:#fff5ea}}
+.badge.res i{{background:var(--gold);opacity:1}}
 .hero{{height:448px;background:url({b64(base/d['photos'][0])}) center {d.get('hero_y','50%')}/cover}}
 .duo{{display:flex;gap:8px;padding:8px;height:260px}}
 .duo div{{flex:1;background-size:cover;background-position:center}}
@@ -71,7 +75,7 @@ body{{width:853px;height:1600px;background:var(--cream);font-family:'DM Sans',In
 .foot .id{{margin-left:auto;font-weight:700;display:flex;align-items:center}}
 </style></head><body>
 <div class="logo"><div class="w">Veltri</div><div class="s"><i></i>PROPIEDADES<i></i></div></div>
-<div class="hero"></div>{badge}
+<div class="hero">{badge}</div>
 <div class="duo"><div style="background-image:url({b64(base/d['photos'][1])})"></div><div style="background-image:url({b64(base/d['photos'][2])})"></div></div>
 <div class="t1">{d['titulo']}</div>
 <div class="t2"><i></i><b>{d['operacion']}</b><i></i></div>
