@@ -456,9 +456,11 @@ body.client #asig,body.client .asb{display:none!important}
 @keyframes ring{0%,70%,100%{transform:rotate(0)}74%{transform:rotate(16deg)}80%{transform:rotate(-14deg)}86%{transform:rotate(9deg)}92%{transform:rotate(-5deg)}}
 .bell b{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;background:#c3343a;color:#fff;font-size:11px;font-weight:700;display:none;place-items:center;border:2px solid var(--g)}
 .bell.on b{display:grid}
-.pop{position:absolute;right:-96px;top:48px;width:256px;z-index:30;background:#fff;border-radius:14px;padding:10px;box-shadow:0 14px 34px rgba(0,0,0,.28);display:none;gap:10px;align-items:center;font-size:13.5px;color:var(--g);text-align:left;letter-spacing:0;cursor:pointer;animation:popIn .25s ease both}
+.pop{position:fixed;left:16px;right:16px;max-width:360px;margin-left:auto;top:70px;z-index:80;background:#fff;border-radius:14px;padding:10px;box-shadow:0 14px 34px rgba(0,0,0,.28);display:none;gap:10px;align-items:center;font-size:13.5px;color:var(--g);text-align:left;letter-spacing:0;cursor:pointer;animation:popIn .25s ease both}
 .pop.show{display:flex}
-.pop:before{content:"";position:absolute;top:-6px;right:108px;width:12px;height:12px;background:#fff;transform:rotate(45deg)}
+.pop{font-family:inherit;-webkit-tap-highlight-color:transparent}
+body.client .pop{display:none!important}
+.pop:before{content:"";position:absolute;top:-6px;right:var(--ar,108px);width:12px;height:12px;background:#fff;transform:rotate(45deg)}
 .pop img{width:30px;height:56px;object-fit:cover;border-radius:4px;flex:none}
 .pop small{display:block;font-size:10px;letter-spacing:1.3px;color:var(--gold);font-weight:700}
 .pop em{margin-left:auto;font-style:normal;font-weight:700;font-size:12px;background:var(--g);color:#fff;padding:6px 10px;border-radius:9px}
@@ -468,11 +470,12 @@ body.client .bell{display:none!important}
 </style></head><body>
 <div id="splash"><div><span>V</span><i></i></div></div>
 <header class="hero">
-  <div class="brand"><div class="lg">Veltri<small>PROPIEDADES</small></div><button class="bell" id="bell" type="button" aria-label="Novedades" hidden><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>1</b><span class="pop" id="pop"></span></button><a class="tag" href="#lista">MIS FLYERS ›</a></div>
+  <div class="brand"><div class="lg">Veltri<small>PROPIEDADES</small></div><button class="bell" id="bell" type="button" aria-label="Novedades" hidden><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>1</b></button><a class="tag" href="#lista">MIS FLYERS ›</a></div>
   <div class="who"><div class="av"><img src="moni.jpg" alt="Mónica"></div>
     <div><h1>Hola, <em>Moni</em></h1><p>Tus propiedades listas para compartir</p></div></div>
   <div class="stats"><div><b id="sT">0</b><span>Propiedades</span></div><div><b id="sV">0</b><span>En venta</span></div><div><b id="sA">0</b><span>Alquiler</span></div></div>
 </header>
+<div class="pop" id="pop" role="dialog" aria-label="Novedad"></div>
 <div class="bar">
   <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
   <input id="q" type="search" placeholder="Buscar código, calle o zona" autocomplete="off" aria-label="Buscar"><button id="clr" hidden aria-label="Borrar">×</button></label>
@@ -718,6 +721,8 @@ const NOV={id:'n-606250-reservada',kp:'KP606250',titulo:'Calle 19: Reservada'};
   const bl=$('#bell'),pp=$('#pop');bl.hidden=false;bl.classList.toggle('on',!seen);
   pp.innerHTML=`<img src="${x.id}_mini.jpg${qv(x)}" alt=""><span><small>FLYER ACTUALIZADO</small>${NOV.titulo}</span><em>Ver</em>`;
   const mark=()=>{try{localStorage.setItem('nov',NOV.id)}catch(e){}bl.classList.remove('on')};
-  bl.onclick=e=>{e.stopPropagation();if(e.target.closest('.pop')){pp.classList.remove('show');mark();open(x);return}pp.classList.toggle('show');mark()};
-  document.addEventListener('click',()=>pp.classList.remove('show'))})();
+  const place=()=>{const r=bl.getBoundingClientRect();pp.style.top=(r.bottom+10)+'px';const pr=pp.getBoundingClientRect();pp.style.setProperty('--ar',Math.max(14,pr.right-(r.left+r.width/2)-6)+'px')};
+  bl.onclick=e=>{e.stopPropagation();if(pp.classList.toggle('show'))place();mark()};
+  pp.onclick=e=>{e.stopPropagation();pp.classList.remove('show');mark();open(x)};
+  document.addEventListener('click',()=>pp.classList.remove('show'));addEventListener('scroll',()=>pp.classList.remove('show'),{passive:true})})();
 </script><script src="calc.js?v=20"></script><script src="card.js?v=19"></script><script src="scan.js?v=1"></script></body></html>
