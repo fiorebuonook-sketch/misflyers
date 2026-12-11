@@ -814,7 +814,7 @@ const NOV={id:'n-606250-reservada',kp:'KP606250',titulo:'Calle 19: Reservada'};
     if(modo==='anio'){x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r*1.4,p.r,p.r*2.8);x.restore()}else{x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fill()}}
     x.globalAlpha=1;if(!red)requestAnimationFrame(f)})()})();
 
-/* Clima de Quilmes (Open-Meteo, gratis, sin clave). Guarda el último en el celular por si no hay internet. */
+/* Clima según la ubicación del celular (si no da permiso: Quilmes). Open-Meteo, gratis, sin clave. Guarda el último en el celular por si no hay internet. */
 (function(){const ic=c=>{
   const sun='<g><g class="wx-sun"><g stroke="#f3c55a" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M5.4 18.6 7 17M17 7l1.6-1.6"/></g></g><circle class="wx-core" cx="12" cy="12" r="4.4" fill="#f3c55a"/></g>';
   const cloud='<path class="wx-cloud" d="M7 17a4 4 0 1 1 .8-7.9A5 5 0 0 1 17.6 11 3 3 0 0 1 17 17z" fill="#dfe6ee"/>';
@@ -825,7 +825,7 @@ const NOV={id:'n-606250-reservada',kp:'KP606250',titulo:'Calle 19: Reservada'};
   const txt=c=>c<=1?'Soleado':c===2?'Algo nublado':c===3?'Nublado':c<=48?'Niebla':c<=67||(c>=80&&c<=82)?'Lluvia':c<=77?'Nieve':c>=95?'Tormenta':'Lluvia';
   const dias=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   let pinta=w=>{if(!w||!w.current)return;const c=w.current,d=w.daily;
-    $('#clima').innerHTML=`<span class="cl-chip">${ic(c.weather_code)}<b>${Math.round(c.temperature_2m)}°</b>${txt(c.weather_code)} · Quilmes</span>`;
+    $('#clima').innerHTML=`<span class="cl-chip">${ic(c.weather_code)}<b>${Math.round(c.temperature_2m)}°</b>${txt(c.weather_code)} · ${w.lugar||'Quilmes'}</span>`;
     let best=-1,bs=-1;for(let i=1;i<d.time.length;i++){const sc=(d.sunshine_duration[i]||0)/3600-(d.precipitation_probability_max[i]||0)/10;if((d.precipitation_probability_max[i]||0)<40&&(d.sunshine_duration[i]||0)>4*3600&&d.weather_code[i]<=3&&sc>bs){bs=sc;best=i}}
     $('#semana').innerHTML=d.time.map((t,i)=>{const dt=new Date(t+'T12:00:00');return `<div data-i="${i}" class="${i===best?'top':''}"><b>${i===0?'Hoy':dias[dt.getDay()]}</b>${ic(d.weather_code[i])}${Math.round(d.temperature_2m_max[i])}°${i===best?'<small>FOTOS</small>':''}</div>`}).join('')};
   let W=null;const _p=pinta;
@@ -833,7 +833,7 @@ const NOV={id:'n-606250-reservada',kp:'KP606250',titulo:'Calle 19: Reservada'};
     const h=W.hourly;let hr='';if(h&&h.time){for(let k=0;k<h.time.length;k++){if(h.time[k].slice(0,10)!==d.time[i])continue;const hh=+h.time[k].slice(11,13);if(hh<6||hh>21||hh%3)continue;const p=h.precipitation_probability[k]||0;
       hr+=`<div>${hh} h${ic(h.weather_code[k])}<b>${Math.round(h.temperature_2m[k])}°</b><small class="${p>=40?'pr':''}">${p}%</small></div>`}}
     const sm=d.precipitation_sum?(d.precipitation_sum[i]||0):0;
-    $('#wxm .bx').innerHTML=`<div class="hd">${ic(d.weather_code[i])}<div><h3>${i===0?'Hoy':f[0].toUpperCase()+f.slice(1)}</h3><p>${txt(d.weather_code[i])} · Quilmes</p></div><button class="wxx" type="button" aria-label="Cerrar">×</button></div>
+    $('#wxm .bx').innerHTML=`<div class="hd">${ic(d.weather_code[i])}<div><h3>${i===0?'Hoy':f[0].toUpperCase()+f.slice(1)}</h3><p>${txt(d.weather_code[i])} · ${W.lugar||'Quilmes'}</p></div><button class="wxx" type="button" aria-label="Cerrar">×</button></div>
       <div class="dt"><div><b>${Math.round(d.temperature_2m_max[i])}°</b>MÁXIMA</div><div><b>${d.temperature_2m_min?Math.round(d.temperature_2m_min[i])+'°':'–'}</b>MÍNIMA</div><div><b>${d.precipitation_probability_max[i]||0}%</b>LLUVIA</div><div><b>${d.wind_speed_10m_max?Math.round(d.wind_speed_10m_max[i]):'–'}</b>VIENTO KM/H</div></div>
       ${hr?'<div class="tl">HORA POR HORA · PROBABILIDAD DE LLUVIA</div><div class="hr">'+hr+'</div>':''}
       <div class="tl" style="font-weight:600;letter-spacing:.3px;color:var(--mut);font-size:12.5px">${Math.round((d.sunshine_duration[i]||0)/3600)} h de sol${sm>0?' · '+(Math.round(sm*10)/10)+' mm de lluvia':''}</div>`;
@@ -843,6 +843,14 @@ const NOV={id:'n-606250-reservada',kp:'KP606250',titulo:'Calle 19: Reservada'};
   $('#semana').onclick=e=>{const t=e.target.closest('[data-i]');if(t)det(+t.dataset.i)};
   try{pinta(JSON.parse(localStorage.getItem('wx')||'null'))}catch(e){}
 
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=-34.72&longitude=-58.26&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,sunshine_duration&hourly=temperature_2m,weather_code,precipitation_probability&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=5')
-    .then(r=>r.json()).then(w=>{pinta(w);try{localStorage.setItem('wx',JSON.stringify(w))}catch(e){}}).catch(()=>{})})();
+  const pedir=(lat,lon,lugar)=>fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,sunshine_duration&hourly=temperature_2m,weather_code,precipitation_probability&timezone=auto&forecast_days=5`)
+    .then(r=>r.json()).then(w=>{w.lugar=lugar;pinta(w);try{localStorage.setItem('wx',JSON.stringify(w))}catch(e){}}).catch(()=>{});
+  const quilmes=()=>pedir(-34.72,-58.26,'Quilmes');
+  let no=false;try{no=localStorage.getItem('geoNo')==='1'}catch(e){}
+  if(!navigator.geolocation||no)quilmes();
+  else navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude.toFixed(3),lo=p.coords.longitude.toFixed(3);
+      fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${lo}&localityLanguage=es`).then(r=>r.json())
+        .then(g=>pedir(la,lo,(g.locality||g.city||'Tu ubicación').replace(/^Partido de /,''))).catch(()=>pedir(la,lo,'Tu ubicación'))},
+    e=>{if(e.code===1){try{localStorage.setItem('geoNo','1')}catch(_){}}quilmes()},{timeout:8000,maximumAge:1800000});
+})();
 </script><script src="calc.js?v=20"></script><script src="card.js?v=19"></script><script src="scan.js?v=1"></script></body></html>
