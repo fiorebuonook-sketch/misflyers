@@ -527,7 +527,7 @@ body.fiesta .who p b{color:var(--gold2);font-weight:600}
 #wxm .hr small{display:block;color:#9cc8f0;font-size:10.5px;margin-top:2px}
 #wxm .hr small.pr{color:var(--gold2);font-weight:700}
 #wxm .tl{font-size:11px;letter-spacing:1.5px;color:var(--gold);font-weight:700;margin-top:16px}
-body.client .clima,body.client .semana{display:none!important}
+body.client .clima,body.client .semana,body:not(.inicio) .clima,body:not(.inicio) .semana{display:none!important}
 @media (prefers-reduced-motion:reduce){.wx-sun,.wx-drop,.wx-cloud,.wx-core,.wx-bolt{animation:none}.wx-bolt{opacity:1}}
 
 /* contadores compactos */
@@ -745,7 +745,7 @@ setTimeout(()=>{document.body.classList.add('ready');anim($('#sT'),D.length);ani
 function route(){if(document.body.classList.contains('sel'))selOn(false);const h=location.hash;
   const cli=h==='#contacto'||h==='#propiedades';document.body.classList.toggle('client',cli);document.body.classList.toggle('solo',h==='#lista');
   const v=h==='#asignadas'?'asig':h==='#escaner'?'scan':h==='#calculadora'?'calc':(h==='#tarjeta'||h==='#contacto')?'card':'flyers';
-  $('#calc').hidden=v!=='calc';$('#scan').hidden=v!=='scan';$('#asig').hidden=v!=='asig';document.body.classList.toggle('scan',v==='scan');$('#card').hidden=v!=='card';$('#flyers').hidden=v!=='flyers';$('.bar').hidden=v!=='flyers';$('.stats').hidden=v!=='flyers';
+  $('#calc').hidden=v!=='calc';$('#scan').hidden=v!=='scan';$('#asig').hidden=v!=='asig';document.body.classList.toggle('scan',v==='scan');document.body.classList.toggle('inicio',v==='flyers'&&h!=='#lista');$('#card').hidden=v!=='card';$('#flyers').hidden=v!=='flyers';$('.bar').hidden=v!=='flyers';$('.stats').hidden=v!=='flyers';
   $('#nF').setAttribute('aria-current',v==='flyers'?'page':'false');$('#nT').setAttribute('aria-current',v==='card'?'page':'false');$('#nC').setAttribute('aria-current',v==='calc'?'page':'false');scrollTo(0,0);const sec=v==='asig'?$('#asig'):v==='scan'?$('#scan'):v==='calc'?$('#calc'):v==='card'?$('#card'):$('#flyers');sec.classList.remove('view-in');void sec.offsetWidth;sec.classList.add('view-in');if(typeof reveal==='function')reveal()}
 
 // revelado al hacer scroll
