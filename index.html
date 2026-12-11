@@ -517,7 +517,7 @@ body.fiesta .who p b{color:var(--gold2);font-weight:600}
 #wxm .hd svg{width:56px;height:56px;flex:none;background:var(--g);border-radius:16px;padding:8px}
 #wxm h3{font-family:Lora;font-weight:600;font-size:22px;color:var(--g);line-height:1.1}
 #wxm .hd p{font-size:13px;color:var(--mut);margin-top:2px}
-#wxm .x{margin-left:auto;align-self:flex-start;border:0;background:var(--cream2);color:var(--g);width:34px;height:34px;border-radius:50%;font-size:18px}
+#wxm .wxx{margin-left:auto;align-self:flex-start;border:0;background:var(--cream2);color:var(--g);width:34px;height:34px;border-radius:50%;font-size:18px}
 #wxm .dt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
 #wxm .dt div{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;font-size:10px;letter-spacing:.6px;color:var(--mut);box-shadow:0 2px 8px rgba(10,46,33,.06)}
 #wxm .dt b{display:block;font-family:Lora;font-size:18px;color:var(--g);letter-spacing:0;margin-bottom:2px}
@@ -833,11 +833,11 @@ const NOV={id:'n-606250-reservada',kp:'KP606250',titulo:'Calle 19: Reservada'};
     const h=W.hourly;let hr='';if(h&&h.time){for(let k=0;k<h.time.length;k++){if(h.time[k].slice(0,10)!==d.time[i])continue;const hh=+h.time[k].slice(11,13);if(hh<6||hh>21||hh%3)continue;const p=h.precipitation_probability[k]||0;
       hr+=`<div>${hh} h${ic(h.weather_code[k])}<b>${Math.round(h.temperature_2m[k])}°</b><small class="${p>=40?'pr':''}">${p}%</small></div>`}}
     const sm=d.precipitation_sum?(d.precipitation_sum[i]||0):0;
-    $('#wxm .bx').innerHTML=`<div class="hd">${ic(d.weather_code[i])}<div><h3>${i===0?'Hoy':f[0].toUpperCase()+f.slice(1)}</h3><p>${txt(d.weather_code[i])} · Quilmes</p></div><button class="x" type="button" aria-label="Cerrar">×</button></div>
+    $('#wxm .bx').innerHTML=`<div class="hd">${ic(d.weather_code[i])}<div><h3>${i===0?'Hoy':f[0].toUpperCase()+f.slice(1)}</h3><p>${txt(d.weather_code[i])} · Quilmes</p></div><button class="wxx" type="button" aria-label="Cerrar">×</button></div>
       <div class="dt"><div><b>${Math.round(d.temperature_2m_max[i])}°</b>MÁXIMA</div><div><b>${d.temperature_2m_min?Math.round(d.temperature_2m_min[i])+'°':'–'}</b>MÍNIMA</div><div><b>${d.precipitation_probability_max[i]||0}%</b>LLUVIA</div><div><b>${d.wind_speed_10m_max?Math.round(d.wind_speed_10m_max[i]):'–'}</b>VIENTO KM/H</div></div>
       ${hr?'<div class="tl">HORA POR HORA · PROBABILIDAD DE LLUVIA</div><div class="hr">'+hr+'</div>':''}
       <div class="tl" style="font-weight:600;letter-spacing:.3px;color:var(--mut);font-size:12.5px">${Math.round((d.sunshine_duration[i]||0)/3600)} h de sol${sm>0?' · '+(Math.round(sm*10)/10)+' mm de lluvia':''}</div>`;
-    $('#wxm').classList.add('on');$('#wxm .x').onclick=()=>$('#wxm').classList.remove('on')};
+    $('#wxm').classList.add('on');$('#wxm .wxx').onclick=()=>$('#wxm').classList.remove('on')};
   pinta=w=>{W=w;_p(w)};
   if(!document.getElementById('wxm')){const m=document.createElement('div');m.id='wxm';m.innerHTML='<div class="bx"></div>';document.body.appendChild(m);m.onclick=e=>{if(e.target===m)m.classList.remove('on')}}
   $('#semana').onclick=e=>{const t=e.target.closest('[data-i]');if(t)det(+t.dataset.i)};
