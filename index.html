@@ -467,9 +467,24 @@ body.client .pop{display:none!important}
 @keyframes popIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 body.client .bell{display:none!important}
 @media (prefers-reduced-motion:reduce){.bell.on svg,.pop{animation:none}}
+
+/* modo fiesta (diciembre - 6 de enero) */
+.luces,#nieve{display:none}
+body.fiesta .luces{display:block;position:absolute;left:0;right:0;top:0;height:60px;pointer-events:none;z-index:1}
+body.fiesta #nieve{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+body.fiesta .hero>*:not(.luces):not(#nieve){position:relative;z-index:2}
+.luces svg{display:block}
+.luces .b{animation:tw 2.4s ease-in-out infinite}
+.luces .b:nth-child(3n){animation-delay:.8s}.luces .b:nth-child(3n+1){animation-delay:1.6s}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.35}}
+body.fiesta .av{position:relative}
+body.fiesta .av:after{content:'';position:absolute;right:-2px;bottom:4px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f6e7bf,var(--gold) 55%,#7d6230);box-shadow:0 4px 10px rgba(0,0,0,.35);border:2px solid var(--g)}
+body.fiesta .av:before{content:'';position:absolute;right:9px;bottom:-1px;width:8px;height:7px;background:var(--gold);border-radius:2px;z-index:3}
+body.fiesta .who p b{color:var(--gold2);font-weight:600}
+@media (prefers-reduced-motion:reduce){.luces .b{animation:none}}
 </style></head><body>
 <div id="splash"><div><span>V</span><i></i></div></div>
-<header class="hero">
+<header class="hero"><div class="luces" aria-hidden="true"></div><canvas id="nieve" aria-hidden="true"></canvas>
   <div class="brand"><div class="lg">Veltri<small>PROPIEDADES</small></div><button class="bell" id="bell" type="button" aria-label="Novedades" hidden><svg viewBox="0 0 24 24"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b>1</b></button><a class="tag" href="#lista">MIS FLYERS ›</a></div>
   <div class="who"><div class="av"><img src="moni.jpg" alt="Mónica"></div>
     <div><h1>Hola, <em>Moni</em></h1><p>Tus propiedades listas para compartir</p></div></div>
@@ -725,4 +740,23 @@ const NOV={id:'n-606250-reservada',kp:'KP606250',titulo:'Calle 19: Reservada'};
   bl.onclick=e=>{e.stopPropagation();if(pp.classList.toggle('show'))place();mark()};
   pp.onclick=e=>{e.stopPropagation();pp.classList.remove('show');mark();open(x)};
   document.addEventListener('click',()=>pp.classList.remove('show'));addEventListener('scroll',()=>pp.classList.remove('show'),{passive:true})})();
+
+/* Modo fiesta: del 1/12 al 6/1. Navidad hasta el 30/12; Año Nuevo del 31/12 al 6/1. ?fiesta=nav|anio para probar */
+(function(){const d=new Date(),m=d.getMonth()+1,dd=d.getDate(),q=new URLSearchParams(location.search).get('fiesta');
+  let modo=q||((m===12&&dd>=31)||(m===1&&dd<=6)?'anio':(m===12?'nav':''));if(!modo)return;
+  document.body.classList.add('fiesta');
+  const lu=document.querySelector('.luces'),LW=lu.clientWidth||innerWidth,sp=26,span=sp*4,cols2=['#f3dc9a','#d9434a','#f3dc9a','#4fb07e'];let path='',bs='',k=0;
+  for(let X=0;X<=LW+span;X+=2){const t=(X%span)/span;const Y=8+20*Math.sin(Math.PI*t);path+=(X?' L':'M')+X+' '+Y.toFixed(1)}
+  for(let X=sp/2;X<LW;X+=sp){const t=(X%span)/span,Y=8+20*Math.sin(Math.PI*t),c=cols2[k++%4];bs+=`<g class="b"><circle cx="${X}" cy="${Y+7}" r="7" fill="${c}" opacity=".22"/><rect x="${X-1.6}" y="${Y}" width="3.2" height="2.6" fill="#333"/><ellipse cx="${X}" cy="${Y+6.5}" rx="3" ry="4.4" fill="${c}"/></g>`}
+  lu.innerHTML=`<svg width="${LW}" height="44"><path d="${path}" stroke="rgba(0,0,0,.5)" stroke-width="1" fill="none"/>${bs}</svg>`;
+  const p=document.querySelector('.who p');if(p)p.innerHTML=modo==='anio'?'<b>¡Feliz '+(m===1?d.getFullYear():d.getFullYear()+1)+'!</b> Que sea un año de muchas firmas':'<b>¡Felices fiestas!</b> Que diciembre venga con muchas firmas';
+  const cv=document.getElementById('nieve'),h=cv.parentNode,x=cv.getContext('2d');let W,H,P=[];
+  const rs=()=>{const r=window.devicePixelRatio||1;W=h.clientWidth;H=h.clientHeight;cv.width=W*r;cv.height=H*r;x.setTransform(r,0,0,r,0,0)};rs();addEventListener('resize',rs);
+  const cols=modo==='anio'?['#e2cf9f','#c2a05a','#fff3d6','#c3343a']:['#fff7e6','#e2cf9f','#ffffff'];
+  for(let i=0;i<(modo==='anio'?46:38);i++)P.push({x:Math.random()*W,y:Math.random()*H,r:modo==='anio'?2+Math.random()*2.5:1+Math.random()*2.2,v:.25+Math.random()*.6,a:Math.random()*6.28,c:cols[i%cols.length],w:.4+Math.random()*.6});
+  const red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  (function f(){x.clearRect(0,0,W,H);for(const p of P){p.y+=red?0:p.v;p.a+=.02;p.x+=red?0:Math.sin(p.a)*.3;if(p.y>H+6){p.y=-6;p.x=Math.random()*W}
+    x.globalAlpha=.55+.45*Math.sin(p.a*2)*p.w;x.fillStyle=p.c;
+    if(modo==='anio'){x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r*1.4,p.r,p.r*2.8);x.restore()}else{x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fill()}}
+    x.globalAlpha=1;if(!red)requestAnimationFrame(f)})()})();
 </script><script src="calc.js?v=20"></script><script src="card.js?v=19"></script><script src="scan.js?v=1"></script></body></html>
