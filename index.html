@@ -497,14 +497,38 @@ body.fiesta .who p b{color:var(--gold2);font-weight:600}
 .semana svg{width:22px;height:22px;display:block;margin:3px auto}
 .semana b{font-size:12.5px;color:var(--cream)}
 .semana small{display:block;font-size:9px;letter-spacing:1px;color:var(--gold2);font-weight:700;margin-top:2px}
-.wx-sun{animation:wxr 14s linear infinite;transform-origin:12px 12px}
+.wx-sun{animation:wxr 12s linear infinite;transform-box:fill-box;transform-origin:center}
 @keyframes wxr{to{transform:rotate(360deg)}}
-.wx-drop{animation:wxd 1.2s linear infinite}.wx-drop:nth-child(2){animation-delay:.4s}.wx-drop:nth-child(3){animation-delay:.8s}
-@keyframes wxd{0%{transform:translateY(-2px);opacity:0}30%{opacity:1}100%{transform:translateY(3px);opacity:0}}
-.wx-cloud{animation:wxc 6s ease-in-out infinite alternate}
-@keyframes wxc{to{transform:translateX(1.5px)}}
+.wx-core{animation:wxp 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes wxp{50%{transform:scale(1.12)}}
+.wx-drop{animation:wxd 1s linear infinite}.wx-drop:nth-child(2){animation-delay:.33s}.wx-drop:nth-child(3){animation-delay:.66s}
+@keyframes wxd{0%{transform:translateY(-3px);opacity:0}25%{opacity:1}100%{transform:translateY(4px);opacity:0}}
+.wx-cloud{animation:wxc 3.2s ease-in-out infinite alternate}
+@keyframes wxc{0%{transform:translateX(-1.6px)}100%{transform:translateX(1.6px)}}
+.wx-bolt{animation:wxb 2.6s infinite}
+@keyframes wxb{0%,62%,70%,100%{opacity:0}64%,68%{opacity:1}}
+.semana div{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s}
+.semana div:active{transform:scale(.95)}
+#wxm{position:fixed;inset:0;z-index:70;background:rgba(6,20,14,.55);display:none;align-items:flex-end;justify-content:center}
+#wxm.on{display:flex}
+#wxm .bx{width:100%;max-width:520px;background:var(--cream);border-radius:24px 24px 0 0;padding:18px 18px calc(env(safe-area-inset-bottom) + 22px);animation:wxu .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes wxu{from{transform:translateY(40px);opacity:0}}
+#wxm .hd{display:flex;align-items:center;gap:12px}
+#wxm .hd svg{width:56px;height:56px;flex:none;background:var(--g);border-radius:16px;padding:8px}
+#wxm h3{font-family:Lora;font-weight:600;font-size:22px;color:var(--g);line-height:1.1}
+#wxm .hd p{font-size:13px;color:var(--mut);margin-top:2px}
+#wxm .x{margin-left:auto;align-self:flex-start;border:0;background:var(--cream2);color:var(--g);width:34px;height:34px;border-radius:50%;font-size:18px}
+#wxm .dt{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+#wxm .dt div{background:#fff;border-radius:14px;padding:10px 4px;text-align:center;font-size:10px;letter-spacing:.6px;color:var(--mut);box-shadow:0 2px 8px rgba(10,46,33,.06)}
+#wxm .dt b{display:block;font-family:Lora;font-size:18px;color:var(--g);letter-spacing:0;margin-bottom:2px}
+#wxm .hr{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:4px;scrollbar-width:none}
+#wxm .hr div{flex:none;width:58px;text-align:center;background:var(--g);color:var(--cream);border-radius:14px;padding:8px 0;font-size:11.5px}
+#wxm .hr svg{width:26px;height:26px;display:block;margin:4px auto}
+#wxm .hr small{display:block;color:#9cc8f0;font-size:10.5px;margin-top:2px}
+#wxm .hr small.pr{color:var(--gold2);font-weight:700}
+#wxm .tl{font-size:11px;letter-spacing:1.5px;color:var(--gold);font-weight:700;margin-top:16px}
 body.client .clima,body.client .semana{display:none!important}
-@media (prefers-reduced-motion:reduce){.wx-sun,.wx-drop,.wx-cloud{animation:none}}
+@media (prefers-reduced-motion:reduce){.wx-sun,.wx-drop,.wx-cloud,.wx-core,.wx-bolt{animation:none}.wx-bolt{opacity:1}}
 
 /* contadores compactos */
 .stats{margin-top:14px;padding-top:10px;display:flex;justify-content:center}
@@ -792,19 +816,33 @@ const NOV={id:'n-606250-reservada',kp:'KP606250',titulo:'Calle 19: Reservada'};
 
 /* Clima de Quilmes (Open-Meteo, gratis, sin clave). Guarda el último en el celular por si no hay internet. */
 (function(){const ic=c=>{
-  const sun='<g class="wx-sun"><circle cx="12" cy="12" r="4.4" fill="#f3c55a"/><g stroke="#f3c55a" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M5.4 18.6 7 17M17 7l1.6-1.6"/></g></g>';
+  const sun='<g><g class="wx-sun"><g stroke="#f3c55a" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M5.4 18.6 7 17M17 7l1.6-1.6"/></g></g><circle class="wx-core" cx="12" cy="12" r="4.4" fill="#f3c55a"/></g>';
   const cloud='<path class="wx-cloud" d="M7 17a4 4 0 1 1 .8-7.9A5 5 0 0 1 17.6 11 3 3 0 0 1 17 17z" fill="#dfe6ee"/>';
   const drops='<g stroke="#7fb3e6" stroke-width="1.8" stroke-linecap="round"><path class="wx-drop" d="M8.5 18.5 7.8 20.5"/><path class="wx-drop" d="M12.5 18.5l-.7 2"/><path class="wx-drop" d="M16.5 18.5l-.7 2"/></g>';
-  const bolt='<path d="M12.5 16 10 20h3l-1.5 3" stroke="#f3c55a" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
+  const bolt='<path class="wx-bolt" d="M12.5 16 10 20h3l-1.5 3" stroke="#f3c55a" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>';
   let b;if(c<=1)b=sun;else if(c===2)b='<g transform="translate(-3 -3) scale(.8)">'+sun+'</g>'+cloud;else if(c===3||c===45||c===48)b=cloud;else if(c>=95)b=cloud.replace('17a4','15a4').replace('17z','15z')+bolt;else b=cloud.replace('17a4','14a4').replace('M17.6 11','M17.6 8').replace('17z','14z')+drops;
   return '<svg viewBox="0 0 24 24">'+b+'</svg>'};
   const txt=c=>c<=1?'Soleado':c===2?'Algo nublado':c===3?'Nublado':c<=48?'Niebla':c<=67||(c>=80&&c<=82)?'Lluvia':c<=77?'Nieve':c>=95?'Tormenta':'Lluvia';
   const dias=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
-  const pinta=w=>{if(!w||!w.current)return;const c=w.current,d=w.daily;
+  let pinta=w=>{if(!w||!w.current)return;const c=w.current,d=w.daily;
     $('#clima').innerHTML=`<span class="cl-chip">${ic(c.weather_code)}<b>${Math.round(c.temperature_2m)}°</b>${txt(c.weather_code)} · Quilmes</span>`;
     let best=-1,bs=-1;for(let i=1;i<d.time.length;i++){const sc=(d.sunshine_duration[i]||0)/3600-(d.precipitation_probability_max[i]||0)/10;if((d.precipitation_probability_max[i]||0)<40&&(d.sunshine_duration[i]||0)>4*3600&&d.weather_code[i]<=3&&sc>bs){bs=sc;best=i}}
-    $('#semana').innerHTML=d.time.map((t,i)=>{const dt=new Date(t+'T12:00:00');return `<div class="${i===best?'top':''}"><b>${i===0?'Hoy':dias[dt.getDay()]}</b>${ic(d.weather_code[i])}${Math.round(d.temperature_2m_max[i])}°${i===best?'<small>FOTOS</small>':''}</div>`}).join('')};
+    $('#semana').innerHTML=d.time.map((t,i)=>{const dt=new Date(t+'T12:00:00');return `<div data-i="${i}" class="${i===best?'top':''}"><b>${i===0?'Hoy':dias[dt.getDay()]}</b>${ic(d.weather_code[i])}${Math.round(d.temperature_2m_max[i])}°${i===best?'<small>FOTOS</small>':''}</div>`}).join('')};
+  let W=null;const _p=pinta;
+  const det=i=>{const d=W&&W.daily;if(!d)return;const dt=new Date(d.time[i]+'T12:00:00'),f=dt.toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+    const h=W.hourly;let hr='';if(h&&h.time){for(let k=0;k<h.time.length;k++){if(h.time[k].slice(0,10)!==d.time[i])continue;const hh=+h.time[k].slice(11,13);if(hh<6||hh>21||hh%3)continue;const p=h.precipitation_probability[k]||0;
+      hr+=`<div>${hh} h${ic(h.weather_code[k])}<b>${Math.round(h.temperature_2m[k])}°</b><small class="${p>=40?'pr':''}">${p}%</small></div>`}}
+    const sm=d.precipitation_sum?(d.precipitation_sum[i]||0):0;
+    $('#wxm .bx').innerHTML=`<div class="hd">${ic(d.weather_code[i])}<div><h3>${i===0?'Hoy':f[0].toUpperCase()+f.slice(1)}</h3><p>${txt(d.weather_code[i])} · Quilmes</p></div><button class="x" type="button" aria-label="Cerrar">×</button></div>
+      <div class="dt"><div><b>${Math.round(d.temperature_2m_max[i])}°</b>MÁXIMA</div><div><b>${d.temperature_2m_min?Math.round(d.temperature_2m_min[i])+'°':'–'}</b>MÍNIMA</div><div><b>${d.precipitation_probability_max[i]||0}%</b>LLUVIA</div><div><b>${d.wind_speed_10m_max?Math.round(d.wind_speed_10m_max[i]):'–'}</b>VIENTO KM/H</div></div>
+      ${hr?'<div class="tl">HORA POR HORA · PROBABILIDAD DE LLUVIA</div><div class="hr">'+hr+'</div>':''}
+      <div class="tl" style="font-weight:600;letter-spacing:.3px;color:var(--mut);font-size:12.5px">${Math.round((d.sunshine_duration[i]||0)/3600)} h de sol${sm>0?' · '+(Math.round(sm*10)/10)+' mm de lluvia':''}</div>`;
+    $('#wxm').classList.add('on');$('#wxm .x').onclick=()=>$('#wxm').classList.remove('on')};
+  pinta=w=>{W=w;_p(w)};
+  if(!document.getElementById('wxm')){const m=document.createElement('div');m.id='wxm';m.innerHTML='<div class="bx"></div>';document.body.appendChild(m);m.onclick=e=>{if(e.target===m)m.classList.remove('on')}}
+  $('#semana').onclick=e=>{const t=e.target.closest('[data-i]');if(t)det(+t.dataset.i)};
   try{pinta(JSON.parse(localStorage.getItem('wx')||'null'))}catch(e){}
-  fetch('https://api.open-meteo.com/v1/forecast?latitude=-34.72&longitude=-58.26&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,precipitation_probability_max,sunshine_duration&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=5')
+
+  fetch('https://api.open-meteo.com/v1/forecast?latitude=-34.72&longitude=-58.26&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,sunshine_duration&hourly=temperature_2m,weather_code,precipitation_probability&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=5')
     .then(r=>r.json()).then(w=>{pinta(w);try{localStorage.setItem('wx',JSON.stringify(w))}catch(e){}}).catch(()=>{})})();
 </script><script src="calc.js?v=20"></script><script src="card.js?v=19"></script><script src="scan.js?v=1"></script></body></html>
