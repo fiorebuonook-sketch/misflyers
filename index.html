@@ -814,7 +814,7 @@ const NOV={id:'n-606250-reservada',kp:'KP606250',titulo:'Calle 19: Reservada'};
     if(modo==='anio'){x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillRect(-p.r/2,-p.r*1.4,p.r,p.r*2.8);x.restore()}else{x.beginPath();x.arc(p.x,p.y,p.r,0,6.29);x.fill()}}
     x.globalAlpha=1;if(!red)requestAnimationFrame(f)})()})();
 
-/* Clima según la ubicación del celular (si no da permiso: Quilmes). Open-Meteo, gratis, sin clave. Guarda el último en el celular por si no hay internet. */
+/* Clima según la ubicación aproximada de la conexión (sin pedir permiso; si falla: Quilmes). Open-Meteo, gratis, sin clave. Guarda el último en el celular por si no hay internet. */
 (function(){const ic=c=>{
   const sun='<g><g class="wx-sun"><g stroke="#f3c55a" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.6v2.3M12 19.1v2.3M2.6 12h2.3M19.1 12h2.3M5.4 5.4l1.6 1.6M17 17l1.6 1.6M5.4 18.6 7 17M17 7l1.6-1.6"/></g></g><circle class="wx-core" cx="12" cy="12" r="4.4" fill="#f3c55a"/></g>';
   const cloud='<path class="wx-cloud" d="M7 17a4 4 0 1 1 .8-7.9A5 5 0 0 1 17.6 11 3 3 0 0 1 17 17z" fill="#dfe6ee"/>';
@@ -846,11 +846,8 @@ const NOV={id:'n-606250-reservada',kp:'KP606250',titulo:'Calle 19: Reservada'};
   const pedir=(lat,lon,lugar)=>fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,precipitation_sum,wind_speed_10m_max,sunshine_duration&hourly=temperature_2m,weather_code,precipitation_probability&timezone=auto&forecast_days=5`)
     .then(r=>r.json()).then(w=>{w.lugar=lugar;pinta(w);try{localStorage.setItem('wx',JSON.stringify(w))}catch(e){}}).catch(()=>{});
   const quilmes=()=>pedir(-34.72,-58.26,'Quilmes');
-  let no=false;try{no=localStorage.getItem('geoNo')==='1'}catch(e){}
-  if(!navigator.geolocation||no)quilmes();
-  else navigator.geolocation.getCurrentPosition(p=>{const la=p.coords.latitude.toFixed(3),lo=p.coords.longitude.toFixed(3);
-      fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${la}&longitude=${lo}&localityLanguage=es`).then(r=>r.json())
-        .then(g=>pedir(la,lo,(g.locality||g.city||'Tu ubicación').replace(/^Partido de /,''))).catch(()=>pedir(la,lo,'Tu ubicación'))},
-    e=>{if(e.code===1){try{localStorage.setItem('geoNo','1')}catch(_){}}quilmes()},{timeout:8000,maximumAge:1800000});
+  // Ubicación aproximada por la conexión (sin pedir permiso). Si falla, Quilmes.
+  fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=es').then(r=>r.json())
+    .then(g=>{if(g&&g.latitude&&g.countryCode==='AR')pedir(g.latitude.toFixed(3),g.longitude.toFixed(3),(g.locality||g.city||'Quilmes').replace(/^Partido de /,''));else quilmes()}).catch(quilmes);
 })();
 </script><script src="calc.js?v=20"></script><script src="card.js?v=19"></script><script src="scan.js?v=1"></script></body></html>
