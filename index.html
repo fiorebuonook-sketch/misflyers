@@ -505,6 +505,12 @@ body.fiesta .who p b{color:var(--gold2);font-weight:600}
 @keyframes wxc{to{transform:translateX(1.5px)}}
 body.client .clima,body.client .semana{display:none!important}
 @media (prefers-reduced-motion:reduce){.wx-sun,.wx-drop,.wx-cloud{animation:none}}
+
+/* contadores compactos */
+.stats{margin-top:14px;padding-top:10px;display:flex;justify-content:center}
+.stats div{display:flex;align-items:baseline;gap:5px;padding:0 12px}
+.stats b{display:inline;font-size:16px}
+.stats span{font-size:10px;letter-spacing:.8px}
 </style></head><body>
 <div id="splash"><div><span>V</span><i></i></div></div>
 <header class="hero"><div class="luces" aria-hidden="true"></div><canvas id="nieve" aria-hidden="true"></canvas>
@@ -796,7 +802,7 @@ const NOV={id:'n-606250-reservada',kp:'KP606250',titulo:'Calle 19: Reservada'};
   const dias=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
   const pinta=w=>{if(!w||!w.current)return;const c=w.current,d=w.daily;
     $('#clima').innerHTML=`<span class="cl-chip">${ic(c.weather_code)}<b>${Math.round(c.temperature_2m)}°</b>${txt(c.weather_code)} · Quilmes</span>`;
-    let best=0;for(let i=1;i<d.time.length;i++)if((d.sunshine_duration[i]||0)-(d.precipitation_probability_max[i]||0)*400>(d.sunshine_duration[best]||0)-(d.precipitation_probability_max[best]||0)*400)best=i;
+    let best=-1,bs=-1;for(let i=1;i<d.time.length;i++){const sc=(d.sunshine_duration[i]||0)/3600-(d.precipitation_probability_max[i]||0)/10;if((d.precipitation_probability_max[i]||0)<40&&(d.sunshine_duration[i]||0)>4*3600&&d.weather_code[i]<=3&&sc>bs){bs=sc;best=i}}
     $('#semana').innerHTML=d.time.map((t,i)=>{const dt=new Date(t+'T12:00:00');return `<div class="${i===best?'top':''}"><b>${i===0?'Hoy':dias[dt.getDay()]}</b>${ic(d.weather_code[i])}${Math.round(d.temperature_2m_max[i])}°${i===best?'<small>FOTOS</small>':''}</div>`}).join('')};
   try{pinta(JSON.parse(localStorage.getItem('wx')||'null'))}catch(e){}
   fetch('https://api.open-meteo.com/v1/forecast?latitude=-34.72&longitude=-58.26&current=temperature_2m,weather_code&daily=weather_code,temperature_2m_max,precipitation_probability_max,sunshine_duration&timezone=America%2FArgentina%2FBuenos_Aires&forecast_days=5')
