@@ -341,14 +341,6 @@ body.client #scan,body.client .qk.qscan{display:none!important}
 @keyframes scanl{to{top:56px}}
 @media (prefers-reduced-motion:reduce){.th.s .ln{animation:none}}
 
-/* accesos en 3 tarjetas */
-.quick{grid-template-columns:repeat(3,1fr);gap:8px}
-.qk{flex-direction:column;align-items:stretch;padding:7px 7px 11px;gap:9px;border-left:0;border-bottom:3px solid var(--gold);text-align:center;border-radius:16px}
-.qk .th{width:auto;aspect-ratio:92/72;height:auto}
-.qk div span,.qk em{display:none}
-.qk b{font-size:13.5px!important;line-height:1.15}
-@media (max-width:380px){.quick{gap:6px}.qk{padding:6px 5px 10px}.qk b{font-size:12.5px!important;letter-spacing:-.1px}}
-
 /* v25: flyer completo, estado/mensaje, solo flyers */
 .es{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2}
 .ph{aspect-ratio:853/1600;background:var(--cream2)}
@@ -535,6 +527,30 @@ body.client .clima,body.client .semana,body:not(.inicio) .clima,body:not(.inicio
 .stats div{display:flex;align-items:baseline;gap:5px;padding:0 12px}
 .stats b{display:inline;font-size:16px}
 .stats span{font-size:10px;letter-spacing:.8px}
+
+/* Mi facturación: botón igual a Flyers / Mis asignadas */
+a.asb{text-decoration:none}
+.fct{flex:none;position:relative;width:96px;height:70px;border-radius:14px;overflow:hidden;background:radial-gradient(120% 100% at 90% 0%,#1d6047,#0f3d2c 55%,#0a2e21);box-shadow:inset 0 0 0 1px rgba(194,160,90,.45)}
+.fct svg{position:absolute;inset:0;width:100%;height:100%}
+.fct .bars rect{fill:rgba(250,243,235,.22);transform-box:fill-box;transform-origin:bottom;animation:fcb 3.6s cubic-bezier(.22,1,.36,1) infinite}
+.fct .bars rect:nth-child(2){animation-delay:.15s;fill:rgba(226,207,159,.45)}.fct .bars rect:nth-child(3){animation-delay:.3s;fill:var(--gold)}
+@keyframes fcb{0%{transform:scaleY(.15)}35%,85%{transform:scaleY(1)}100%{transform:scaleY(.15)}}
+.fct .trend,.fct .tip{fill:none;stroke:var(--gold2);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:70;stroke-dashoffset:70;animation:fct 3.6s ease-in-out infinite}
+.fct .tip{stroke-dasharray:20;stroke-dashoffset:20;animation-name:fctip}
+@keyframes fct{0%,15%{stroke-dashoffset:70}50%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:70;opacity:0}}
+@keyframes fctip{0%,45%{stroke-dashoffset:20}58%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:20;opacity:0}}
+.fct .coin{position:absolute;right:7px;top:6px;width:20px;height:20px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3e2b0,var(--gold) 60%,#9c7a35);color:var(--gd);font:800 11px/20px 'DM Sans';text-align:center;font-style:normal;box-shadow:0 3px 8px rgba(0,0,0,.35);animation:fcc 3.6s ease-in-out infinite}
+@keyframes fcc{0%,40%{transform:translateY(-30px) rotateY(0)}55%{transform:translateY(0) rotateY(360deg)}62%{transform:translateY(-4px) rotateY(360deg)}70%,100%{transform:translateY(0) rotateY(360deg)}}
+.fct .spark{position:absolute;right:4px;top:3px;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold2);opacity:0;animation:fcs 3.6s ease-out infinite}
+@keyframes fcs{0%,54%{opacity:0;transform:scale(.5)}60%{opacity:.9}80%,100%{opacity:0;transform:scale(1.4)}}
+.fac small{background:var(--gold2)!important;color:var(--gd)!important}.fac .ftx b{font-size:18.5px!important;letter-spacing:-.2px}
+.quick{margin-top:10px;gap:10px}
+.qk{padding:10px 16px 10px 10px;border-radius:18px}.qk .th{width:96px;height:70px}.qk b{font-size:19px!important;line-height:1.15}
+body.client #obj{display:none!important}
+@media (prefers-reduced-motion:reduce){.fct *{animation:none!important;stroke-dashoffset:0!important}}
+#obj{position:fixed;inset:0;z-index:15;background:var(--cream)}
+#obj iframe{width:100%;height:100%;border:0;display:block}
+@media (prefers-reduced-motion:reduce){.goal:after{animation:none;display:none}}
 </style></head><body>
 <div id="splash"><div><span>V</span><i></i></div></div>
 <header class="hero"><div class="luces" aria-hidden="true"></div><canvas id="nieve" aria-hidden="true"></canvas>
@@ -553,10 +569,9 @@ body.client .clima,body.client .semana,body:not(.inicio) .clima,body:not(.inicio
   <div id="bdayW"></div>
   <button class="solob" id="soloB" type="button"><span class="fst" id="soloT"></span><span class="ftx"><b>Flyers</b><span>Todos listos para compartir</span></span><small id="soloN"></small><em>›</em></button>
 <button class="asb" id="asigB" type="button"><span class="ast" id="asigT"></span><span class="ftx"><b>Mis asignadas</b><span>Tus publicaciones</span></span><small id="asigN"></small><em>›</em></button>
+<a class="asb fac" id="goalC" href="#objetivos"><span class="fct" aria-hidden="true"><svg viewBox="0 0 96 70"><g class="bars"><rect x="16" y="44" width="12" height="16" rx="3"/><rect x="34" y="34" width="12" height="26" rx="3"/><rect x="52" y="24" width="12" height="36" rx="3"/></g><path class="trend" d="M14 40 L32 30 L46 34 L70 16"/><path class="tip" d="M62 15 L71 15.5 L70 24"/></svg><i class="coin">$</i><i class="spark"></i></span><span class="ftx"><b>Mi facturación</b><span id="gSub">Tu objetivo 2027</span></span><small id="gPct">0%</small><em>›</em></a>
 <div class="quick">
-    <a class="qk" href="#tarjeta"><span class="th k"><img src="moni.jpg" alt=""><i></i><u></u><s></s><b><svg  viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg></b></span><div><b>Mi tarjeta digital</b><span>Enviá tus datos a un cliente nuevo</span></div><em>›</em></a>
     <a class="qk" href="#calculadora"><span class="th c"><small>INQUILINO PAGA</small><strong>$ 850.000</strong><em></em><tt>Oficina</tt><tt>Agente</tt></span><div><b>Calculadora de honorarios</b><span>Alquiler y compra venta</span></div><em>›</em></a>
-    <a class="qk qscan" href="#escaner"><span class="th s"><span class="pg"></span><span class="ln"></span><span class="pdf">PDF</span></span><div><b>Escáner a PDF</b><span>Fotografiá documentos y envialos</span></div><em>›</em></a>
   </div>
   <section id="fw"><h2>Recién cargada</h2><div class="feat" id="feat"></div></section>
   <a class="back" id="soloX" href="#">← Volver al inicio</a><h2 id="ht">Tus flyers <span class="hrow"><span id="count"></span><button class="selbtn" id="selT" type="button"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/></svg>Seleccionar</button></span></h2>
@@ -627,6 +642,7 @@ body.client .clima,body.client .semana,body:not(.inicio) .clima,body:not(.inicio
   </div>
   <p class="cnote">Los botones verdes envían por WhatsApp una imagen con lo que paga cada parte, sin el reparto. La liquidación completa incluye el reparto entre oficina y agente: es solo para vos.</p>
 </section>
+<section id="obj" hidden></section>
 <section id="asig" hidden><a class="back" href="#">← Volver al inicio</a>
   <h2>Mis asignadas</h2><p class="sub">Todas tus publicaciones, a un toque.</p>
   <input class="aq" id="aq" type="search" placeholder="Buscar por código, calle o zona" autocomplete="off">
@@ -655,7 +671,6 @@ body.client .clima,body.client .semana,body:not(.inicio) .clima,body:not(.inicio
 <div id="ctoast" role="status"></div>
 <nav class="nav" aria-label="Secciones">
   <a href="#" id="nF"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 13l4-4 5 5 3-3 4 4"/></svg>Flyers</a>
-  <a href="#tarjeta" id="nT"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/></svg>Mi tarjeta</a>
   <a href="#calculadora" id="nC"><svg viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6.5h8M8 11h2M14 11h2M8 14.5h2M14 14.5h2M8 18h2M14 18h2"/></svg>Honorarios</a>
 </nav>
 <footer><div class="lg">Veltri</div><div class="seal">PROPIEDADES</div><div>Martín Veltri · Col. 805</div><div style="margin-top:6px;opacity:.6">Actualizado al 27 de noviembre de 2026</div></footer>
@@ -744,9 +759,9 @@ setTimeout(()=>{document.body.classList.add('ready');anim($('#sT'),D.length);ani
 
 function route(){if(document.body.classList.contains('sel'))selOn(false);const h=location.hash;
   const cli=h==='#contacto'||h==='#propiedades';document.body.classList.toggle('client',cli);document.body.classList.toggle('solo',h==='#lista');
-  const v=h==='#asignadas'?'asig':h==='#escaner'?'scan':h==='#calculadora'?'calc':(h==='#tarjeta'||h==='#contacto')?'card':'flyers';
-  $('#calc').hidden=v!=='calc';$('#scan').hidden=v!=='scan';$('#asig').hidden=v!=='asig';document.body.classList.toggle('scan',v==='scan');document.body.classList.toggle('inicio',v==='flyers'&&h!=='#lista');$('#card').hidden=v!=='card';$('#flyers').hidden=v!=='flyers';$('.bar').hidden=v!=='flyers';$('.stats').hidden=v!=='flyers';
-  $('#nF').setAttribute('aria-current',v==='flyers'?'page':'false');$('#nT').setAttribute('aria-current',v==='card'?'page':'false');$('#nC').setAttribute('aria-current',v==='calc'?'page':'false');scrollTo(0,0);const sec=v==='asig'?$('#asig'):v==='scan'?$('#scan'):v==='calc'?$('#calc'):v==='card'?$('#card'):$('#flyers');sec.classList.remove('view-in');void sec.offsetWidth;sec.classList.add('view-in');if(typeof reveal==='function')reveal()}
+  const v=h==='#objetivos'?'obj':h==='#asignadas'?'asig':h==='#escaner'?'scan':h==='#calculadora'?'calc':(h==='#tarjeta'||h==='#contacto')?'card':'flyers';
+  $('#calc').hidden=v!=='calc';$('#scan').hidden=v!=='scan';$('#asig').hidden=v!=='asig';$('#obj').hidden=v!=='obj';if(v==='obj')loadObj();if(v==='flyers')goal(true);document.body.classList.toggle('scan',v==='scan');document.body.classList.toggle('inicio',v==='flyers'&&h!=='#lista');$('#card').hidden=v!=='card';$('#flyers').hidden=v!=='flyers';$('.bar').hidden=v!=='flyers';$('.stats').hidden=v!=='flyers';
+  $('#nF').setAttribute('aria-current',v==='flyers'?'page':'false');$('#nC').setAttribute('aria-current',v==='calc'?'page':'false');scrollTo(0,0);const sec=v==='obj'?$('#obj'):v==='asig'?$('#asig'):v==='scan'?$('#scan'):v==='calc'?$('#calc'):v==='card'?$('#card'):$('#flyers');sec.classList.remove('view-in');void sec.offsetWidth;sec.classList.add('view-in');if(typeof reveal==='function')reveal()}
 
 // revelado al hacer scroll
 const pend=new Set();
@@ -850,4 +865,20 @@ const NOV={id:'n-574304-precio2',kp:'KP574304',titulo:'Luis María Campos: preci
   fetch('https://api.bigdatacloud.net/data/reverse-geocode-client?localityLanguage=es').then(r=>r.json())
     .then(g=>{if(g&&g.latitude&&g.countryCode==='AR')pedir(g.latitude.toFixed(3),g.longitude.toFixed(3),(g.locality||g.city||'Quilmes').replace(/^Partido de /,''));else quilmes()}).catch(quilmes);
 })();
+
+/* Mi objetivo: lee el tablero de facturación (facturacion.html, guardado en el celular) */
+function gUSD(v){return 'USD '+Math.round(v).toLocaleString('es-AR')}
+function goal(anim){let S=null;try{S=JSON.parse(localStorage.getItem('veltri-facturacion-moni-v1'))}catch(e){}
+  const d=new Date(),y=Math.max(d.getFullYear(),2027),mm=String(d.getMonth()+1).padStart(2,'0'),ops=(S&&S.ops)||[],obj=(S&&S.objetivos&&S.objetivos[y])||0;
+  const hon=o=>(+o.valor||0)*(((o.pv&&o.pv.on)?+o.pv.pct:0)+((o.pc&&o.pc.on)?+o.pc.pct:0))/100;
+  const cer=ops.filter(o=>o.estado==='cerrada'&&String(o.fechaCierre||'').slice(0,4)==String(y));
+  const cob=cer.reduce((a,o)=>a+(+o.honorarios||0),0),mes=cer.filter(o=>o.fechaCierre.slice(5,7)===mm).reduce((a,o)=>a+(+o.honorarios||0),0);
+  const cur=ops.filter(o=>o.estado==='curso').reduce((a,o)=>a+hon(o),0),pct=obj?cob/obj:0;
+  $('#gSub').textContent=obj?gUSD(cob)+' de '+gUSD(obj).replace('USD ',''):'Tu objetivo '+y;
+  $('#gPct').textContent=Math.round(pct*100)+'%'}
+var objLoaded=false;function loadObj(){if(objLoaded)return;objLoaded=true;const f=document.createElement('iframe');f.src='facturacion.html?embed=1';f.title='Mi facturación';$('#obj').append(f)}
+addEventListener('storage',e=>{if(e.key==='veltri-facturacion-moni-v1')goal(false)});
+addEventListener('message',e=>{if(e.origin===location.origin)goal(false)});
+setTimeout(()=>{if(!document.body.classList.contains('client'))loadObj()},2500); /* precarga: así aplica el objetivo aunque no la abra */
+goal(true);
 </script><script src="calc.js?v=20"></script><script src="card.js?v=19"></script><script src="scan.js?v=1"></script></body></html>
