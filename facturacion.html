@@ -318,6 +318,12 @@ footer b{font-family:var(--serif);font-size:15px;font-weight:500;color:var(--ver
   .card-h .btn-main span{display:none}
   .card-h .btn-main{padding:12px 14px}
 }
+.back{display:none;flex:none;width:40px;height:40px;border-radius:50%;border:1px solid rgba(201,169,97,.55);background:rgba(255,255,255,.06);color:var(--crema);align-items:center;justify-content:center;padding:0;cursor:pointer}
+.back svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.back:active{transform:scale(.92)}
+.embed .back{display:flex}
+.embed .top{justify-content:flex-start}.embed .top-r{margin-left:auto}
+@media (max-width:620px){.embed .brand img{height:34px}.embed .wordmark b{font-size:28px}.embed .wordmark small{font-size:8px;letter-spacing:.3em}.embed .wordmark small::before,.embed .wordmark small::after{width:10px}.embed .top{gap:8px;padding:12px 10px 14px}}
 </style>
 </head>
 <body>
@@ -325,6 +331,7 @@ footer b{font-family:var(--serif);font-size:15px;font-weight:500;color:var(--ver
 
 <header class="site-top">
   <div class="top">
+    <button class="back" id="btn-back" aria-label="Volver"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="brand">
       <img src="https://d1v2p1s05qqabi.cloudfront.net/sites/1619/media/1789498046869.png" alt="Veltri Propiedades" onload="document.getElementById('wm').remove()" onerror="this.remove()">
       <div id="wm" class="wordmark"><b>Veltri</b><small>PROPIEDADES</small></div>
@@ -860,5 +867,6 @@ $('#btn-install').onclick=async()=>{
     <div class="m-foot"><span style="flex:1"></span><button class="btn-main" data-close><i class="ti ti-check"></i>Entendido</button></div>`);
 };
 </script>
+<script>document.getElementById("btn-back").onclick=()=>{try{if(top!==self){parent.location.hash="#";return}}catch(e){}history.length>1?history.back():location.href="./"}</script>
 </body>
 </html>
