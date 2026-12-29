@@ -76,7 +76,7 @@ body{{width:853px;height:1600px;background:var(--cream);font-family:'DM Sans',In
 </style></head><body>
 <div class="logo"><div class="w">Veltri</div><div class="s"><i></i>PROPIEDADES<i></i></div></div>
 <div class="hero">{badge}</div>
-<div class="duo"><div style="background-image:url({b64(base/d['photos'][1])})"></div><div style="background-image:url({b64(base/d['photos'][2])})"></div></div>
+<div class="duo">{''.join(f'<div style="background-image:url({b64(base/p)})"></div>' for p in d['photos'][1:])}</div>
 <div class="t1">{d['titulo']}</div>
 <div class="t2"><i></i><b>{d['operacion']}</b><i></i></div>
 <div class="t3">{d['subtitulo']}</div>
