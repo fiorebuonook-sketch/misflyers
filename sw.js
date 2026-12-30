@@ -1,4 +1,4 @@
-const C='misflyers-v60';
+const C='misflyers-v61';
 self.addEventListener('install',e=>{self.skipWaiting()});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==C).map(n=>caches.delete(n)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||/\.mp4$/i.test(new URL(e.request.url).pathname))return;
