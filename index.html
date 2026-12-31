@@ -824,7 +824,8 @@ const NOV={id:'n-634445-video',kp:'KP634445',titulo:'Nuevo: video-flyer de Macon
 
 /* Modo fiesta: del 1/12 al 6/1. Navidad hasta el 30/12; Año Nuevo del 31/12 al 6/1. ?fiesta=nav|anio para probar */
 (function(){const d=new Date(),m=d.getMonth()+1,dd=d.getDate(),q=new URLSearchParams(location.search).get('fiesta');
-  let modo=q||((m===12&&dd>=31)||(m===1&&dd<=6)?'anio':(m===12?'nav':''));if(!modo)return;
+  /* apagado a pedido de Fiore (31/12/2026). Para volver a activarlo: */ const AUTO=false;
+  let modo=q||(AUTO?((m===12&&dd>=31)||(m===1&&dd<=6)?'anio':(m===12?'nav':'')):'');if(!modo)return;
   document.body.classList.add('fiesta');
   const lu=document.querySelector('.luces'),LW=lu.clientWidth||innerWidth,sp=26,span=sp*4,cols2=['#f3dc9a','#d9434a','#f3dc9a','#4fb07e'];let path='',bs='',k=0;
   for(let X=0;X<=LW+span;X+=2){const t=(X%span)/span;const Y=8+20*Math.sin(Math.PI*t);path+=(X?' L':'M')+X+' '+Y.toFixed(1)}
